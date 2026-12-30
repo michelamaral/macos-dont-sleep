@@ -1,85 +1,95 @@
-<p align="center"><img src="Resources/icon.png" width="160" alt="Ícone do Dont Sleep: uma xícara de café acordada sob a lua"></p>
+<p align="center"><img src="Resources/icon.png" width="160" alt="Dont Sleep icon: a wide-awake coffee cup under the moon"></p>
 
 # Dont Sleep
 
-App de barra de menu para macOS que impede o Mac de dormir enquanto há internet.
+**English** | [Português (Brasil)](README.pt-BR.md)
 
-Serve para deixar um Mac acessível à distância. Se a internet cai, ficar acordado só gasta bateria, então o app deixa o Mac dormir.
+A macOS menu bar app that keeps your Mac awake while it is online.
 
-## Uso
+It is meant for a Mac you need to reach remotely. When the internet goes down, staying awake only drains the battery, so the app lets the Mac sleep.
 
-Clique no ícone da barra para alternar o modo. Clique com o botão direito para abrir o menu.
+## Usage
 
-| Na barra | Significado | O Mac dorme? |
+Click the menu bar icon to switch modes. Right-click it to open the menu.
+
+| In the menu bar | Meaning | Does the Mac sleep? |
 |---|---|---|
-| **Padrão** | O modo está desligado | Sim, normalmente |
-| **Nunca dorme** | O modo está ligado e há internet | Não; só a tela apaga |
-| **Sem internet** | O modo está ligado, mas a conexão caiu | Sim, até a conexão voltar |
+| **Default** | The mode is off | Yes, as usual |
+| **Never sleeps** | The mode is on and the Mac is online | No; only the display turns off |
+| **No internet** | The mode is on, but the connection is down | Yes, until the connection returns |
 
-O app abre no início da sessão e lembra o último modo.
+The app opens when you log in and remembers the last mode.
 
-## Instalação
+### Language
 
-Requer as Command Line Tools do Xcode:
+The app is available in English and Brazilian Portuguese. By default it follows the macOS language: Portuguese if the system is in Portuguese, English otherwise. To pick another one, right-click the icon and open **Language**.
+
+## Installation
+
+You need the Xcode Command Line Tools:
 
 ```bash
 xcode-select --install
 ```
 
-Depois, na pasta do projeto:
+Then, in the project folder:
 
 ```bash
 ./install.sh
 ```
 
-| Script | O que faz |
+| Script | What it does |
 |---|---|
-| `./install.sh` | Compila, instala em `~/Applications` e ativa a abertura no início da sessão. Rode de novo para atualizar |
-| `./build.sh` | Só compila, em `build/` |
-| `./uninstall.sh` | Remove o app, o item de início e o modo salvo |
+| `./install.sh` | Builds the app, installs it in `~/Applications` and opens it at login. Run it again to update |
+| `./build.sh` | Only builds, into `build/` |
+| `./uninstall.sh` | Removes the app, the login item and the saved preferences |
 
-## Limites
+The scripts print their messages in Portuguese.
 
-- Fechar a tampa ainda faz o Mac dormir.
-- Se o Mac dormir sem internet, a volta da conexão não o acorda.
-- O modo também vale na bateria.
+## Limitations
 
-## Como funciona
+- Closing the lid still puts the Mac to sleep.
+- If the Mac falls asleep while offline, it does not wake up when the connection returns.
+- The mode also applies on battery power.
 
-O app segura uma *power assertion* do macOS (`PreventUserIdleSystemSleep`), que bloqueia o repouso por ociosidade. Para ver se ela está ativa:
+## How it works
+
+The app holds a macOS power assertion (`PreventUserIdleSystemSleep`), which blocks idle sleep. To check whether it is active:
 
 ```bash
 pmset -g assertions | grep "Dont Sleep"
 ```
 
-Com o modo ligado, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
+While the mode is on, the app requests `captive.apple.com` every 60 seconds and on every network change:
 
-1. Sem resposta por cerca de 5 minutos, ele libera o repouso. A tolerância ignora quedas curtas.
-2. Quando a conexão volta, ele bloqueia o repouso de novo.
+1. After about 5 minutes without a response, it allows sleep. This delay ignores short drops.
+2. When the connection returns, it blocks sleep again.
 
-## Desenvolvimento
+## Development
 
-O código está em `Sources/main.swift`.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, and `Language.swift` holds the text for each language.
 
-O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
+The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 
-Para alternar o modo pelo terminal:
+To switch modes from the terminal:
 
 ```bash
 kill -USR1 $(pgrep -x DontSleep)
 ```
 
-Para simular uma queda de internet sem desligar o Wi-Fi, sirva um arquivo com a palavra `Success`:
+To simulate an outage without turning Wi-Fi off, serve a file containing the word `Success`:
 
 ```bash
 mkdir -p build/www && echo Success > build/www/ok
 python3 -m http.server 18765 --bind 127.0.0.1 -d build/www
 ```
 
-Em outro terminal, abra o app com tempos menores:
+In another terminal, open the app with shorter times:
 
 ```bash
 "build/Dont Sleep.app/Contents/MacOS/DontSleep" -awake YES -probeURL http://127.0.0.1:18765/ok -graceSeconds 6 -probeInterval 1
 ```
 
-Pare o servidor: em alguns segundos o app mostra **Sem internet**. Ligue de novo, e ele volta a **Nunca dorme**.
+To test another language, add `-language en` or `-language pt-BR`.
+
+Stop the server: within seconds the app shows **No internet**. Start it again, and it returns to **Never sleeps**.
