@@ -1,36 +1,40 @@
-# macos-dont-sleep
+# Dont Sleep
 
-App de barra de menu para macOS que alterna entre dormir normalmente e nunca dormir. O app se chama **Modo Repouso**.
+App de barra de menu para macOS que impede o Mac de dormir enquanto há internet.
 
-| Na barra | Significado |
-|---|---|
-| Padrão | O Mac dorme normalmente |
-| Nunca dorme | O Mac não dorme por ociosidade; a tela ainda pode apagar |
-| Sem internet | O modo está ligado, mas a conexão caiu; o Mac dorme normalmente até ela voltar |
+Serve para deixar um Mac acessível à distância. Se a internet cai, ficar acordado só gasta bateria, então o app deixa o Mac dormir.
 
-Clique alterna o modo. Clique direito abre o menu. O último modo é lembrado.
+## Uso
 
-## Instalar
+Clique no ícone da barra para alternar o modo. Clique com o botão direito para abrir o menu.
 
-Requer as Command Line Tools do Xcode (`xcode-select --install`).
+| Na barra | Significado | O Mac dorme? |
+|---|---|---|
+| **Padrão** | O modo está desligado | Sim, normalmente |
+| **Nunca dorme** | O modo está ligado e há internet | Não; só a tela apaga |
+| **Sem internet** | O modo está ligado, mas a conexão caiu | Sim, até a conexão voltar |
+
+O app abre no início da sessão e lembra o último modo.
+
+## Instalação
+
+Requer as Command Line Tools do Xcode:
+
+```bash
+xcode-select --install
+```
+
+Depois, na pasta do projeto:
 
 ```bash
 ./install.sh
 ```
 
-O script compila, copia o app para `~/Applications` e cria o item que o abre no início da sessão. Rode de novo para atualizar. Para só compilar, use `./build.sh`; para remover tudo, `./uninstall.sh`.
-
-## Como funciona
-
-- O bloqueio é uma *power assertion* do macOS (`PreventUserIdleSystemSleep`).
-- Com o modo ligado, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede. Depois de cerca de 5 minutos sem resposta, libera o repouso. Quando a conexão volta, bloqueia de novo.
-- `kill -USR1 $(pgrep -x ModoRepouso)` alterna o modo pelo terminal.
-
-Para ver se o bloqueio está ativo:
-
-```bash
-pmset -g assertions | grep "Modo Repouso"
-```
+| Script | O que faz |
+|---|---|
+| `./install.sh` | Compila, instala em `~/Applications` e ativa a abertura no início da sessão. Rode de novo para atualizar |
+| `./build.sh` | Só compila, em `build/` |
+| `./uninstall.sh` | Remove o app, o item de início e o modo salvo |
 
 ## Limites
 
@@ -38,10 +42,40 @@ pmset -g assertions | grep "Modo Repouso"
 - Se o Mac dormir sem internet, a volta da conexão não o acorda.
 - O modo também vale na bateria.
 
-## Testar a queda de internet
+## Como funciona
 
-O binário aceita outro endereço e tempos menores. Sirva em `localhost` um arquivo com a palavra `Success` e derrube o servidor para simular a queda:
+O app segura uma *power assertion* do macOS (`PreventUserIdleSystemSleep`), que bloqueia o repouso por ociosidade. Para ver se ela está ativa:
 
 ```bash
-"build/Modo Repouso.app/Contents/MacOS/ModoRepouso" -awake YES -probeURL http://127.0.0.1:18765/ok -graceSeconds 6 -probeInterval 1
+pmset -g assertions | grep "Dont Sleep"
 ```
+
+Com o modo ligado, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
+
+1. Sem resposta por cerca de 5 minutos, ele libera o repouso. A tolerância ignora quedas curtas.
+2. Quando a conexão volta, ele bloqueia o repouso de novo.
+
+## Desenvolvimento
+
+O código está em `Sources/main.swift`.
+
+Para alternar o modo pelo terminal:
+
+```bash
+kill -USR1 $(pgrep -x DontSleep)
+```
+
+Para simular uma queda de internet sem desligar o Wi-Fi, sirva um arquivo com a palavra `Success`:
+
+```bash
+mkdir -p build/www && echo Success > build/www/ok
+python3 -m http.server 18765 --bind 127.0.0.1 -d build/www
+```
+
+Em outro terminal, abra o app com tempos menores:
+
+```bash
+"build/Dont Sleep.app/Contents/MacOS/DontSleep" -awake YES -probeURL http://127.0.0.1:18765/ok -graceSeconds 6 -probeInterval 1
+```
+
+Pare o servidor: em alguns segundos o app mostra **Sem internet**. Ligue de novo, e ele volta a **Nunca dorme**.

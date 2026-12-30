@@ -2,7 +2,7 @@ import Cocoa
 import IOKit.pwr_mgt
 import Network
 
-final class SleepModeApp: NSObject, NSApplicationDelegate {
+final class DontSleepApp: NSObject, NSApplicationDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private var assertion = IOPMAssertionID(0)
     private var signalSource: DispatchSourceSignal?
@@ -99,7 +99,7 @@ final class SleepModeApp: NSObject, NSApplicationDelegate {
             let result = IOPMAssertionCreateWithName(
                 kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
                 IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                "Modo Repouso: nunca dormir" as CFString, &assertion)
+                "Dont Sleep: nunca dormir" as CFString, &assertion)
             if result != kIOReturnSuccess { assertion = 0 }
         } else if !hold && assertion != 0 {
             IOPMAssertionRelease(assertion)
@@ -124,7 +124,7 @@ final class SleepModeApp: NSObject, NSApplicationDelegate {
 }
 
 let app = NSApplication.shared
-let delegate = SleepModeApp()
+let delegate = DontSleepApp()
 app.delegate = delegate
 app.setActivationPolicy(.accessory)
 app.run()
