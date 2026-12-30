@@ -93,3 +93,7 @@ In another terminal, open the app with shorter times:
 To test another language, add `-language en` or `-language pt-BR`.
 
 Stop the server: within seconds the app shows **No internet**. Start it again, and it returns to **Never sleeps**.
+
+## License
+
+[MIT](LICENSE)

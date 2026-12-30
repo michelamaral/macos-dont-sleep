@@ -91,3 +91,7 @@ Em outro terminal, abra o app com tempos menores:
 Para testar outro idioma, acrescente `-language en` ou `-language pt-BR`.
 
 Pare o servidor: em alguns segundos o app mostra **Sem internet**. Ligue de novo, e ele volta a **Nunca dorme**.
+
+## Licença
+
+[MIT](LICENSE)
