@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/icon.png" width="160" alt="Ícone do Dont Sleep: uma xícara de café acordada sob a lua"></p>
+
 # Dont Sleep
 
 App de barra de menu para macOS que impede o Mac de dormir enquanto há internet.
@@ -58,6 +60,8 @@ Com o modo ligado, o app consulta `captive.apple.com` a cada 60 segundos e a cad
 ## Desenvolvimento
 
 O código está em `Sources/main.swift`.
+
+O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 
 Para alternar o modo pelo terminal:
 
