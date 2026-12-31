@@ -22,7 +22,7 @@ UserDefaults.standard.register(defaults: [Settings.awakeWithLidClosedKey: true, 
 func draw(_ text: Strings, to path: String) throws {
     let status = Status()
     status.mode = .awake
-    let host = NSHostingController(rootView: SettingsView(status: status, text: text, hasLid: true, setAwake: { _ in }, changed: {}, playSound: {}, chooseFile: {})
+    let host = NSHostingController(rootView: SettingsView(status: status, text: text, hasLid: true, hasBattery: true, setAwake: { _ in }, changed: {}, playSound: {}, playLowBattery: {}, chooseFile: {})
         .environment(\.controlActiveState, .key))
     let window = ActiveWindow(contentViewController: host)
     window.styleMask = [.titled, .closable]

@@ -6,6 +6,7 @@ enum LidSound: String, CaseIterable {
     static let custom = "custom"
 
     var url: URL { LidSoundPlayer.folder.appendingPathComponent("Sounds/\(rawValue).m4a") }
+    var batteryURL: URL { LidSoundPlayer.folder.appendingPathComponent("Sounds/\(rawValue)-battery.m4a") }
 }
 
 final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
@@ -14,6 +15,7 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
     var volume: Float = 1
     private(set) var player: AVAudioPlayer?
     private var stopTimer: Timer?
+    private var onEnd: (() -> Void)?
     private let output = OutputVolume()
 
     static var folder: URL {
@@ -34,9 +36,21 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
     }
 
     func play() {
+        play([Self.selectedURL, LidSound.clown.url, Self.spare])
+    }
+
+    func playLowBattery(then onEnd: (() -> Void)? = nil) {
+        let voice = LidSound(rawValue: Settings.lidSoundChoice) ?? .clown
+        play([voice.batteryURL, LidSound.clown.batteryURL, Self.spare], then: onEnd)
+    }
+
+    private func play(_ options: [URL], then onEnd: (() -> Void)? = nil) {
         stop()
-        let options = [Self.selectedURL, LidSound.clown.url, Self.spare]
-        guard let player = options.lazy.compactMap({ try? AVAudioPlayer(contentsOf: $0) }).first else { return }
+        guard let player = options.lazy.compactMap({ try? AVAudioPlayer(contentsOf: $0) }).first else {
+            onEnd?()
+            return
+        }
+        self.onEnd = onEnd
         player.volume = volume
         player.delegate = self
         output.use(Settings.lidSoundVolume)
@@ -53,6 +67,9 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
         player?.stop()
         player = nil
         output.restore()
+        let ended = onEnd
+        onEnd = nil
+        ended?()
     }
 
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {

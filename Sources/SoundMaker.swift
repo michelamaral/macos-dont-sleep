@@ -2,7 +2,13 @@ import AVFoundation
 
 enum SoundMaker {
     private static let rate = 44100.0
-    private static let phrase = "Don't sleep!"
+
+    private enum Message: CaseIterable {
+        case lidClosed, lowBattery
+
+        var phrase: String { self == .lidClosed ? "Don't sleep!" : "Low battery!" }
+        func url(_ sound: LidSound) -> URL { self == .lidClosed ? sound.url : sound.batteryURL }
+    }
 
     private struct Tune {
         let intro: [Int]
@@ -41,12 +47,13 @@ enum SoundMaker {
     ]
 
     static func makeMissing() {
-        let missing = LidSound.allCases.filter { !FileManager.default.fileExists(atPath: $0.url.path) }
+        let missing = Message.allCases.flatMap { message in LidSound.allCases.map { ($0, message) } }
+            .filter { !FileManager.default.fileExists(atPath: $1.url($0).path) }
         guard !missing.isEmpty else { return }
         DispatchQueue.global(qos: .utility).async {
-            for sound in missing {
+            for (sound, message) in missing {
                 do {
-                    try make(sound)
+                    try make(sound, message)
                 } catch {
                     NSLog("Could not make the sound %@: %@", sound.rawValue, String(describing: error))
                 }
@@ -54,22 +61,23 @@ enum SoundMaker {
         }
     }
 
-    static func make(_ sound: LidSound) throws {
+    private static func make(_ sound: LidSound, _ message: Message) throws {
         let files = FileManager.default
         let work = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try files.createDirectory(at: work, withIntermediateDirectories: true)
         defer { try? files.removeItem(at: work) }
         let recipe = recipes[sound]!
         let spoken = work.appendingPathComponent("voice.aiff")
-        if try !say(recipe, voice: recipe.voice, to: spoken) { _ = try say(recipe, voice: nil, to: spoken) }
+        if try !say(message.phrase, recipe, voice: recipe.voice, to: spoken) { _ = try say(message.phrase, recipe, voice: nil, to: spoken) }
         let mixed = work.appendingPathComponent("sound.m4a")
-        try mix(loadVoice(spoken), recipe, to: mixed)
-        try files.createDirectory(at: sound.url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? files.removeItem(at: sound.url)
-        try files.moveItem(at: mixed, to: sound.url)
+        try mix(loadVoice(spoken), recipe, falling: message == .lowBattery, to: mixed)
+        let url = message.url(sound)
+        try files.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? files.removeItem(at: url)
+        try files.moveItem(at: mixed, to: url)
     }
 
-    private static func say(_ recipe: Recipe, voice: String?, to url: URL) throws -> Bool {
+    private static func say(_ phrase: String, _ recipe: Recipe, voice: String?, to url: URL) throws -> Bool {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/say")
         process.arguments = (voice.map { ["-v", $0] } ?? []) + ["-r", String(recipe.pace), "-o", url.path, phrase]
@@ -79,8 +87,10 @@ enum SoundMaker {
         return process.terminationStatus == 0
     }
 
-    private static func mix(_ voice: [Float], _ recipe: Recipe, to url: URL) throws {
+    private static func mix(_ voice: [Float], _ recipe: Recipe, falling: Bool, to url: URL) throws {
         let tune = Tune.all[recipe.tune]!
+        let intro = falling ? tune.intro.reversed() : tune.intro
+        let ending = falling ? tune.ending.reversed() : tune.ending
         var mix: [Float] = []
         func add(_ samples: [Float], at time: Double, gain: Float) {
             let start = Int(time * rate)
@@ -88,7 +98,7 @@ enum SoundMaker {
             for (index, sample) in samples.enumerated() { mix[start + index] += sample * gain }
         }
 
-        for (index, note) in tune.intro.enumerated() { add(marimba(note, length: 0.8), at: Double(index) * tune.introStep, gain: 0.5) }
+        for (index, note) in intro.enumerated() { add(marimba(note, length: 0.8), at: Double(index) * tune.introStep, gain: 0.5) }
 
         let phrases = [stretch(voice, by: recipe.pitch), stretch(voice, by: recipe.pitch * 1.14)]
         var time = Double(tune.intro.count) * tune.introStep + 0.45
@@ -105,7 +115,7 @@ enum SoundMaker {
             beat += tune.beat
             step += 1
         }
-        for (index, note) in tune.ending.enumerated() { add(marimba(note, length: 0.8), at: time + Double(index) * 0.12, gain: 0.5) }
+        for (index, note) in ending.enumerated() { add(marimba(note, length: 0.8), at: time + Double(index) * 0.12, gain: 0.5) }
 
         let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)!
         let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(mix.count))!

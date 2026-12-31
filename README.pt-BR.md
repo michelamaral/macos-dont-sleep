@@ -19,6 +19,7 @@ Clique no ícone da barra para alternar o modo. Clique com o botão direito para
 | **Padrão** | O modo está desligado | Sim, normalmente |
 | **Nunca dorme** | O modo está ligado e há internet | Não; só a tela apaga |
 | **Sem internet** | O modo está ligado, mas a conexão caiu | Sim, até a conexão voltar |
+| **Bateria fraca** | O modo está ligado, mas a bateria está acabando | Sim, até você ligar o carregador |
 
 O app abre no início da sessão e lembra o último modo. Para ver qual é a sua versão, clique com o botão direito no ícone e abra **Sobre o Dont Sleep**. O [histórico](CHANGELOG.md) (em inglês) lista o que mudou em cada uma.
 
@@ -26,7 +27,7 @@ O app abre no início da sessão e lembra o último modo. Para ver qual é a sua
 
 Clique com o botão direito no ícone e abra **Configurações…**. A chave principal, **Nunca dormir**, muda o modo. As opções abaixo só aparecem enquanto ela está ligada.
 
-<p align="center"><img src="Resources/settings.pt-BR.png" width="500" alt="A janela de configurações do Dont Sleep, com as opções de internet, tampa e som"></p>
+<p align="center"><img src="Resources/settings.pt-BR.png" width="500" alt="A janela de configurações do Dont Sleep, com as opções de internet, tampa, som e bateria"></p>
 
 | Opção | Padrão | O que faz |
 |---|---|---|
@@ -36,12 +37,16 @@ Clique com o botão direito no ícone e abra **Configurações…**. A chave pri
 | **Avisar com som ao fechar a tampa** | Ligada | Toca um aviso quando a tampa fecha. Só aparece com a opção da tampa ligada |
 | **Qual som?** | Palhaço | 10 sons para escolher, ou um arquivo de áudio seu. O botão de tocar deixa você ouvir |
 | **Em qual volume?** | 50% | A altura do som, de 5% a 100% |
+| **Dormir quando a bateria estiver acabando** | Ligada | Toca um aviso e deixa o Mac dormir. Só aparece em Macs com bateria |
+| **Avisar com quanta bateria?** | 10% | O nível de bateria que dispara o aviso, de 5% a 50% |
 
 Com as duas opções da tampa ligadas, fechar a tampa toca um som, para você saber que o Mac continua acordado. Os que vêm no app têm uma musiquinha e uma voz engraçada dizendo "Don't sleep! Don't sleep!": palhaço, esquilo, robô, monstrinho, fantasma, alienígenas, debaixo d’água, gigante, vovó e coral.
 
 O seu arquivo pode ter qualquer formato de áudio que o macOS toca, como MP3, M4A, WAV ou AIFF. O app guarda uma cópia, então você pode mover ou apagar o original. O som toca por até 30 segundos e para quando você abre a tampa.
 
 O som toca sempre no volume que você escolheu, mesmo com o Mac no mudo ou com o volume mais alto ou mais baixo. Quando termina, o app devolve o volume e o mudo como estavam. Se você mudar o volume enquanto o som toca, vale a sua mudança.
+
+Quando a bateria está acabando, toca uma musiquinha e a voz que você escolheu para a tampa diz "Low battery! Low battery!", no mesmo volume. Se você usa um áudio seu, quem fala é o palhaço. O app só para de segurar o Mac acordado depois do aviso, e assim o Mac pode dormir antes de a bateria zerar. Quando você liga o carregador, o **Nunca dormir** volta a valer sozinho.
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
 
@@ -86,7 +91,8 @@ Depois, na pasta do projeto:
 
 - Fechar a tampa faz o Mac dormir, a não ser com a opção da tampa ligada.
 - Se o Mac dormir sem internet, a volta da conexão não o acorda.
-- O modo também vale na bateria.
+- O modo também vale na bateria, até ela chegar ao nível que você escolheu.
+- Se o Mac dormiu por bateria fraca, talvez você precise acordá-lo depois de ligar o carregador.
 
 ## Como funciona
 
@@ -105,7 +111,7 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `AboutView.swift`, a janela Sobre; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, que toca os sons; `SoundMaker.swift`, que cria os sons; `LoginItem.swift`, que abre o app no início da sessão; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `AboutView.swift`, a janela Sobre; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `Battery.swift`, o nível da bateria; `LidSound.swift`, que toca os sons; `SoundMaker.swift`, que cria os sons; `LoginItem.swift`, que abre o app no início da sessão; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 

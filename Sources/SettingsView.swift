@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Mode {
-    case normal, awake, offline, failed
+    case normal, awake, offline, lowBattery, failed
 }
 
 final class Status: ObservableObject {
@@ -17,11 +17,15 @@ struct SettingsView: View {
     @AppStorage(Settings.lidSoundChoiceKey) private var lidSoundChoice = LidSound.clown.rawValue
     @AppStorage(Settings.lidSoundVolumeKey) private var lidSoundVolume = 50
     @AppStorage(Settings.customSoundNameKey) private var customSoundName = ""
+    @AppStorage(Settings.lowBatteryKey) private var lowBattery = true
+    @AppStorage(Settings.lowBatteryPercentKey) private var lowBatteryPercent = 10
     let text: Strings
     let hasLid: Bool
+    let hasBattery: Bool
     let setAwake: (Bool) -> Void
     let changed: () -> Void
     let playSound: () -> Void
+    let playLowBattery: () -> Void
     let chooseFile: () -> Void
 
     var body: some View {
@@ -47,6 +51,12 @@ struct SettingsView: View {
                         }
                     }
                 }
+                if hasBattery {
+                    Section {
+                        option("battery.25percent", .red, text.batteryTitle, text.batteryDetail, $lowBattery)
+                        if lowBattery { batteryLimit }
+                    }
+                }
             }
         }
         .formStyle(.grouped)
@@ -55,6 +65,8 @@ struct SettingsView: View {
         .fixedSize()
         .onChange(of: requireInternet) { changed() }
         .onChange(of: awakeWithLidClosed) { changed() }
+        .onChange(of: lowBattery) { changed() }
+        .onChange(of: lowBatteryPercent) { changed() }
     }
 
     private var mainSwitch: some View {
@@ -86,6 +98,35 @@ struct SettingsView: View {
         .padding(.leading, 40)
     }
 
+    private var batteryLimit: some View {
+        HStack(spacing: 6) {
+            Text(text.batteryLimit)
+            Spacer()
+            TextField(text.batteryLimit, value: batteryPercent, format: .number)
+                .labelsHidden()
+                .multilineTextAlignment(.trailing)
+                .textFieldStyle(.roundedBorder)
+                .frame(width: 48)
+            Stepper(text.batteryLimit, value: batteryPercent, in: Settings.lowBatteryRange, step: 5).labelsHidden()
+            Text("%").foregroundStyle(.secondary)
+            playButton(playLowBattery)
+        }
+        .padding(.leading, 40)
+    }
+
+    private var batteryPercent: Binding<Int> {
+        Binding(get: { Settings.clampBattery(lowBatteryPercent) }, set: { lowBatteryPercent = Settings.clampBattery($0) })
+    }
+
+    private func playButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "play.circle.fill").font(.title2)
+        }
+        .buttonStyle(.borderless)
+        .help(text.soundPreview)
+        .accessibilityLabel(text.soundPreview)
+    }
+
     private var sound: some View {
         Toggle(text.soundTitle, isOn: $lidSound)
             .toggleStyle(.switch)
@@ -104,12 +145,7 @@ struct SettingsView: View {
             }
             .labelsHidden()
             .fixedSize()
-            Button(action: playSound) {
-                Image(systemName: "play.circle.fill").font(.title2)
-            }
-            .buttonStyle(.borderless)
-            .help(text.soundPreview)
-            .accessibilityLabel(text.soundPreview)
+            playButton(playSound)
         }
         .padding(.leading, 40)
     }
@@ -179,6 +215,7 @@ struct SettingsView: View {
         case .normal: "moon.zzz.fill"
         case .awake: "cup.and.saucer.fill"
         case .offline: "wifi.slash"
+        case .lowBattery: "battery.25percent"
         case .failed: "exclamationmark.triangle.fill"
         }
     }
@@ -188,6 +225,7 @@ struct SettingsView: View {
         case .normal: .indigo
         case .awake: .orange
         case .offline: .gray
+        case .lowBattery: .red
         case .failed: .red
         }
     }
@@ -197,6 +235,7 @@ struct SettingsView: View {
         case .normal: text.normalDetail
         case .awake: text.awakeDetail
         case .offline: text.offlineDetail
+        case .lowBattery: text.lowBatteryDetail
         case .failed: text.failedDetail
         }
     }

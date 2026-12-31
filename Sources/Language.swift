@@ -31,6 +31,7 @@ struct Strings {
     let settings, optionsTitle: String
     let normalDetail, awakeDetail, offlineDetail, failedDetail: String
     let offlineTitle, minute, minutes: String
+    let lowBattery, lowBatteryDetail, batteryTitle, batteryDetail, batteryLimit: String
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
     let soundTitle, soundChoice, soundVolume, soundPreview, chooseFile, chooseFileMessage, badFile: String
     let soundNames: [LidSound: String]
@@ -46,6 +47,10 @@ struct Strings {
         offlineDetail: "Sem internet. O Mac pode dormir até a conexão voltar.",
         failedDetail: "O macOS não aceitou o bloqueio de repouso.",
         offlineTitle: "Dormir depois de quanto tempo sem internet?", minute: "minuto", minutes: "minutos",
+        lowBattery: "Bateria fraca", lowBatteryDetail: "Bateria acabando. O Mac pode dormir até você ligar o carregador.",
+        batteryTitle: "Dormir quando a bateria estiver acabando",
+        batteryDetail: "Avisa em inglês, com a voz do som da tampa, e deixa o Mac dormir até você ligar o carregador.",
+        batteryLimit: "Avisar com quanta bateria?",
         internetTitle: "Dormir quando ficar sem internet",
         internetDetail: "Desligue para ficar acordado mesmo sem conexão.",
         lidTitle: "Ficar acordado com a tampa fechada",
@@ -70,6 +75,10 @@ struct Strings {
         offlineDetail: "No internet. The Mac can sleep until the connection returns.",
         failedDetail: "macOS did not accept the request to block sleep.",
         offlineTitle: "Sleep after how long without internet?", minute: "minute", minutes: "minutes",
+        lowBattery: "Low battery", lowBatteryDetail: "Battery running low. The Mac can sleep until you plug it in.",
+        batteryTitle: "Sleep when the battery is running low",
+        batteryDetail: "Warns you with the voice of the lid sound, then lets the Mac sleep until you plug it in.",
+        batteryLimit: "Warn at what battery level?",
         internetTitle: "Sleep when there is no internet",
         internetDetail: "Turn this off to stay awake even while offline.",
         lidTitle: "Stay awake with the lid closed",

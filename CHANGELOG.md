@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org): the first number changes when something you rely on stops working as before, the second when there is something new, and the third when there are only fixes.
 
+## 2.6.0 - 2026-12-31
+
+- New option to let the Mac sleep when the battery is running low. A voice says "Low battery!" first, and the app keeps the Mac awake again when you plug it in. It is on by default, at 10%.
+
 ## 2.5.0 - 2026-12-31
 
 - New **About** window, with the version, what changed in it, the website and the source code.

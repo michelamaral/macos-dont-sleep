@@ -19,6 +19,7 @@ Click the menu bar icon to switch modes. Right-click it to open the menu.
 | **Default** | The mode is off | Yes, as usual |
 | **Never sleeps** | The mode is on and the Mac is online | No; only the display turns off |
 | **No internet** | The mode is on, but the connection is down | Yes, until the connection returns |
+| **Low battery** | The mode is on, but the battery is running low | Yes, until you plug in the charger |
 
 The app opens when you log in and remembers the last mode. To see which version you have, right-click the icon and open **About Dont Sleep**. The [changelog](CHANGELOG.md) lists what changed in each one.
 
@@ -26,7 +27,7 @@ The app opens when you log in and remembers the last mode. To see which version 
 
 Right-click the icon and open **Settings…**. The main switch, **Never sleep**, changes the mode. The options below appear only while it is on.
 
-<p align="center"><img src="Resources/settings.png" width="500" alt="The Dont Sleep settings window, with the internet, lid and sound options"></p>
+<p align="center"><img src="Resources/settings.png" width="500" alt="The Dont Sleep settings window, with the internet, lid, sound and battery options"></p>
 
 | Option | Default | What it does |
 |---|---|---|
@@ -36,12 +37,16 @@ Right-click the icon and open **Settings…**. The main switch, **Never sleep**,
 | **Play a sound when the lid closes** | On | Plays a warning when the lid closes. Only shown while the lid option is on |
 | **Which sound?** | Clown | 10 sounds to choose from, or an audio file of your own. The play button lets you hear it |
 | **At what volume?** | 50% | How loud the sound plays, from 5% to 100% |
+| **Sleep when the battery is running low** | On | Plays a warning, then lets the Mac sleep. Only shown on Macs with a battery |
+| **Warn at what battery level?** | 10% | The battery level that triggers the warning, from 5% to 50% |
 
 With both lid options on, closing the lid plays a sound, so you know the Mac is still awake. The built-in ones are a short tune and a funny voice saying "Don't sleep! Don't sleep!": clown, squirrel, robot, little monster, ghost, aliens, underwater, giant, grandma and choir.
 
 Your own file can be in any audio format macOS plays, such as MP3, M4A, WAV or AIFF. The app keeps a copy, so you can move or delete the original. The sound plays for up to 30 seconds and stops when you open the lid.
 
 The sound always plays at the volume you chose, even if the Mac is muted or its volume is higher or lower. When it ends, the app puts the volume and the mute state back. If you change the volume while the sound plays, your change stays.
+
+When the battery runs low, a short tune plays and the voice you chose for the lid says "Low battery! Low battery!", at the same volume. With an audio file of your own, the clown says it. The app stops holding the Mac awake only after the warning ends, so the Mac can sleep before the battery is empty. When you plug in the charger, **Never sleep** works again by itself.
 
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
 
@@ -86,7 +91,8 @@ Then, in the project folder:
 
 - Closing the lid puts the Mac to sleep, unless the lid option is on.
 - If the Mac falls asleep while offline, it does not wake up when the connection returns.
-- The mode also applies on battery power.
+- The mode also applies on battery power, until the battery reaches the level you chose.
+- If the Mac fell asleep because of a low battery, you may need to wake it after plugging in the charger.
 
 ## How it works
 
@@ -105,7 +111,7 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `AboutView.swift` the About window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` plays the sounds, `SoundMaker.swift` creates them, `LoginItem.swift` opens the app at login, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `AboutView.swift` the About window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `Battery.swift` the battery level, `LidSound.swift` plays the sounds, `SoundMaker.swift` creates them, `LoginItem.swift` opens the app at login, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 

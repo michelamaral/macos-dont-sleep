@@ -12,8 +12,12 @@ enum Settings {
     static let offlineMinutesKey = "offlineMinutes"
     static let offlineMinutesRange = 1...120
 
+    static let lowBatteryKey = "lowBattery"
+    static let lowBatteryPercentKey = "lowBatteryPercent"
+    static let lowBatteryRange = 5...50
+
     static func registerDefaults() {
-        UserDefaults.standard.register(defaults: [requireInternetKey: true, awakeWithLidClosedKey: false, lidSoundKey: true, lidSoundChoiceKey: LidSound.clown.rawValue, lidSoundVolumeKey: 50, offlineMinutesKey: 5])
+        UserDefaults.standard.register(defaults: [requireInternetKey: true, awakeWithLidClosedKey: false, lidSoundKey: true, lidSoundChoiceKey: LidSound.clown.rawValue, lidSoundVolumeKey: 50, offlineMinutesKey: 5, lowBatteryKey: true, lowBatteryPercentKey: 10])
     }
 
     static var requireInternet: Bool { UserDefaults.standard.bool(forKey: requireInternetKey) }
@@ -28,6 +32,12 @@ enum Settings {
         min(max(minutes, offlineMinutesRange.lowerBound), offlineMinutesRange.upperBound)
     }
 
+    static func clampBattery(_ percent: Int) -> Int {
+        min(max(percent, lowBatteryRange.lowerBound), lowBatteryRange.upperBound)
+    }
+
+    static var lowBattery: Bool { UserDefaults.standard.bool(forKey: lowBatteryKey) }
+    static var lowBatteryPercent: Int { clampBattery(UserDefaults.standard.integer(forKey: lowBatteryPercentKey)) }
     static var lidSoundChoice: String { UserDefaults.standard.string(forKey: lidSoundChoiceKey) ?? LidSound.clown.rawValue }
     static var lidSoundVolume: Float {
         let percent = UserDefaults.standard.integer(forKey: lidSoundVolumeKey)
