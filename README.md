@@ -24,6 +24,8 @@ The app opens when you log in and remembers the last mode.
 
 Right-click the icon and open **Settings…**. The main switch, **Never sleep**, changes the mode. The options below appear only while it is on.
 
+<p align="center"><img src="Resources/settings.png" width="500" alt="The Dont Sleep settings window, with the internet, lid and sound options"></p>
+
 | Option | Default | What it does |
 |---|---|---|
 | **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to stay awake even while offline |
