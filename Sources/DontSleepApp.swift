@@ -48,7 +48,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
 
     private func lidClosed() {
         guard lid.isHeld, Settings.lidSound else { return }
-        sounds.play(alwaysAudible: true)
+        sounds.play()
     }
 
     private func chooseSoundFile() {

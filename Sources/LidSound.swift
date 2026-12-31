@@ -32,14 +32,14 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
         return (LidSound(rawValue: choice) ?? .clown).url
     }
 
-    func play(alwaysAudible: Bool = false) {
+    func play() {
         stop()
         guard let url = Self.selectedURL,
               let player = (try? AVAudioPlayer(contentsOf: url)) ?? LidSound.clown.url.flatMap({ try? AVAudioPlayer(contentsOf: $0) })
         else { return }
         player.volume = volume
         player.delegate = self
-        if alwaysAudible { output.makeAudible() }
+        output.use(Settings.lidSoundVolume)
         player.play()
         self.player = player
         let timer = Timer(timeInterval: Self.longestPlay, repeats: false) { [weak self] _ in self?.stop() }

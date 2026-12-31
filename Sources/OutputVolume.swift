@@ -2,25 +2,22 @@ import AudioToolbox
 import Foundation
 
 final class OutputVolume {
-    static let audible: Float = 0.5
     private static let savedKey = "savedOutput"
 
     init() {
         restore()
     }
 
-    func makeAudible() {
+    func use(_ wanted: Float) {
         guard UserDefaults.standard.dictionary(forKey: Self.savedKey) == nil,
               let device = Self.defaultDevice(), let id = Self.identifier(of: device) else { return }
         let volume = Self.volume(of: device)
         let muted = Self.isMuted(device)
-        let tooLow = volume.map { $0 < Self.audible } ?? false
-        guard tooLow || muted == true else { return }
         var saved: [String: Any] = ["device": id]
         if let volume { saved["volume"] = volume }
         if let muted { saved["muted"] = muted }
         UserDefaults.standard.set(saved, forKey: Self.savedKey)
-        if tooLow { Self.setVolume(Self.audible, of: device) }
+        Self.setVolume(wanted, of: device)
         if muted == true { Self.setMuted(false, of: device) }
         if let applied = Self.volume(of: device) {
             saved["applied"] = applied

@@ -15,6 +15,7 @@ struct SettingsView: View {
     @AppStorage(Settings.awakeWithLidClosedKey) private var awakeWithLidClosed = false
     @AppStorage(Settings.lidSoundKey) private var lidSound = true
     @AppStorage(Settings.lidSoundChoiceKey) private var lidSoundChoice = LidSound.clown.rawValue
+    @AppStorage(Settings.lidSoundVolumeKey) private var lidSoundVolume = 50
     @AppStorage(Settings.customSoundNameKey) private var customSoundName = ""
     let text: Strings
     let hasLid: Bool
@@ -36,7 +37,10 @@ struct SettingsView: View {
                         option("laptopcomputer", .purple, text.lidTitle, text.lidDetail, $awakeWithLidClosed)
                         if awakeWithLidClosed {
                             sound
-                            if lidSound { soundPicker }
+                            if lidSound {
+                                soundPicker
+                                volume
+                            }
                             Label(text.lidWarning, systemImage: "exclamationmark.triangle.fill")
                                 .font(.callout)
                                 .foregroundStyle(.orange)
@@ -108,6 +112,27 @@ struct SettingsView: View {
             .accessibilityLabel(text.soundPreview)
         }
         .padding(.leading, 40)
+    }
+
+    private var volume: some View {
+        HStack(spacing: 8) {
+            Text(text.soundVolume)
+            Spacer()
+            Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+            Slider(value: volumeLevel, in: Double(Settings.lidSoundVolumeRange.lowerBound)...Double(Settings.lidSoundVolumeRange.upperBound)) { editing in
+                if !editing { playSound() }
+            }
+            .labelsHidden()
+            .frame(width: 130)
+            .accessibilityLabel(text.soundVolume)
+            Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+            Text("\(lidSoundVolume)%").monospacedDigit().frame(width: 42, alignment: .trailing)
+        }
+        .padding(.leading, 40)
+    }
+
+    private var volumeLevel: Binding<Double> {
+        Binding(get: { Double(lidSoundVolume) }, set: { lidSoundVolume = Int(($0 / 5).rounded()) * 5 })
     }
 
     private static let chooseFileTag = "choose-file"
