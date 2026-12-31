@@ -26,7 +26,8 @@ Right-click the icon and open **Settings…**. The options only apply in **Never
 
 | Option | Default | What it does |
 |---|---|---|
-| **Sleep when there is no internet** | On | After about 5 minutes offline, the Mac sleeps as usual. Turn it off to ignore the connection |
+| **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to ignore the connection |
+| **Time offline before sleeping** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
 | **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
 
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
@@ -73,7 +74,7 @@ The lid option uses `kPMSetClamshellSleepState`, a macOS power management call t
 
 While the mode is on and the internet option is enabled, the app requests `captive.apple.com` every 60 seconds and on every network change:
 
-1. After about 5 minutes without a response, it allows sleep. This delay ignores short drops.
+1. After the configured time without a response, it allows sleep. The delay ignores short drops. It can take up to 1 extra minute, because of the interval between checks.
 2. When the connection returns, it blocks sleep again.
 
 ## Development

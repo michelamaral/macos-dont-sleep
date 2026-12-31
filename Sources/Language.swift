@@ -29,6 +29,7 @@ struct Strings {
     let normal, awake, offline, failed: String
     let normalOption, awakeOption, awakeOnlineOption: String
     let settings, settingsNote: String
+    let offlineTitle, minutes: String
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
     let language, systemLanguage, quit, hint: String
 
@@ -36,8 +37,9 @@ struct Strings {
         normal: "Padrão", awake: "Nunca dorme", offline: "Sem internet", failed: "Erro",
         normalOption: "Padrão (dorme normalmente)", awakeOption: "Nunca dormir", awakeOnlineOption: "Nunca dormir (enquanto houver internet)",
         settings: "Configurações", settingsNote: "Estas opções só valem no modo “Nunca dorme”.",
+        offlineTitle: "Tempo sem conexão antes de dormir", minutes: "min",
         internetTitle: "Dormir quando ficar sem internet",
-        internetDetail: "Depois de cerca de 5 minutos sem conexão, o Mac volta a dormir normalmente. Desligue para ignorar a internet.",
+        internetDetail: "Quando a conexão cai, o Mac volta a dormir normalmente. Desligue para ignorar a internet.",
         lidTitle: "Ficar acordado com a tampa fechada",
         lidDetail: "O Mac continua ligado mesmo com a tampa fechada.",
         lidWarning: "Não guarde o Mac na mochila com esta opção em uso: ele pode esquentar e gastar a bateria.",
@@ -48,8 +50,9 @@ struct Strings {
         normal: "Default", awake: "Never sleeps", offline: "No internet", failed: "Error",
         normalOption: "Default (sleeps normally)", awakeOption: "Never sleep", awakeOnlineOption: "Never sleep (while online)",
         settings: "Settings", settingsNote: "These options only apply in “Never sleeps” mode.",
+        offlineTitle: "Time offline before sleeping", minutes: "min",
         internetTitle: "Sleep when there is no internet",
-        internetDetail: "After about 5 minutes offline, the Mac sleeps as usual again. Turn this off to ignore the connection.",
+        internetDetail: "When the connection drops, the Mac sleeps as usual again. Turn this off to ignore the connection.",
         lidTitle: "Stay awake with the lid closed",
         lidDetail: "The Mac keeps running even when the lid is closed.",
         lidWarning: "Do not put the Mac in a bag while this is in use: it can overheat and drain the battery.",

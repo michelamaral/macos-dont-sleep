@@ -26,7 +26,8 @@ Clique com o botão direito no ícone e abra **Configurações…**. As opções
 
 | Opção | Padrão | O que faz |
 |---|---|---|
-| **Dormir quando ficar sem internet** | Ligada | Depois de cerca de 5 minutos sem conexão, o Mac dorme normalmente. Desligue para ignorar a internet |
+| **Dormir quando ficar sem internet** | Ligada | Quando a conexão cai, o Mac dorme normalmente. Desligue para ignorar a internet |
+| **Tempo sem conexão antes de dormir** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
 | **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
@@ -73,7 +74,7 @@ A opção da tampa usa `kPMSetClamshellSleepState`, uma chamada de energia do ma
 
 Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
 
-1. Sem resposta por cerca de 5 minutos, ele libera o repouso. A tolerância ignora quedas curtas.
+1. Sem resposta pelo tempo configurado, ele libera o repouso. A espera ignora quedas curtas. Pode levar até 1 minuto a mais, por causa do intervalo entre as consultas.
 2. Quando a conexão volta, ele bloqueia o repouso de novo.
 
 ## Desenvolvimento

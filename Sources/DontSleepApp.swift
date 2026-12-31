@@ -16,7 +16,6 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     private let monitor = NWPathMonitor()
     private let session = URLSession(configuration: .ephemeral)
     private let probeURL = URL(string: UserDefaults.standard.string(forKey: "probeURL") ?? "https://captive.apple.com/hotspot-detect.html")!
-    private let grace = UserDefaults.standard.object(forKey: "graceSeconds") == nil ? 300 : UserDefaults.standard.double(forKey: "graceSeconds")
     private let interval = UserDefaults.standard.object(forKey: "probeInterval") == nil ? 60 : UserDefaults.standard.double(forKey: "probeInterval")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -67,7 +66,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         } else {
             let since = offlineSince ?? Date()
             offlineSince = since
-            if Date().timeIntervalSince(since) >= grace { online = false }
+            online = Date().timeIntervalSince(since) < Settings.offlineSeconds
         }
         refresh()
     }
