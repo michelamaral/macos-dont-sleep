@@ -20,6 +20,17 @@ Click the menu bar icon to switch modes. Right-click it to open the menu.
 
 The app opens when you log in and remembers the last mode.
 
+### Settings
+
+Right-click the icon and open **Settings…**. The options only apply in **Never sleeps** mode.
+
+| Option | Default | What it does |
+|---|---|---|
+| **Sleep when there is no internet** | On | After about 5 minutes offline, the Mac sleeps as usual. Turn it off to ignore the connection |
+| **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
+
+Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
+
 ### Language
 
 The app is available in English and Brazilian Portuguese. By default it follows the macOS language: Portuguese if the system is in Portuguese, English otherwise. To pick another one, right-click the icon and open **Language**.
@@ -44,11 +55,9 @@ Then, in the project folder:
 | `./build.sh` | Only builds, into `build/` |
 | `./uninstall.sh` | Removes the app, the login item and the saved preferences |
 
-The scripts print their messages in Portuguese.
-
 ## Limitations
 
-- Closing the lid still puts the Mac to sleep.
+- Closing the lid puts the Mac to sleep, unless the lid option is on.
 - If the Mac falls asleep while offline, it does not wake up when the connection returns.
 - The mode also applies on battery power.
 
@@ -60,14 +69,16 @@ The app holds a macOS power assertion (`PreventUserIdleSystemSleep`), which bloc
 pmset -g assertions | grep "Dont Sleep"
 ```
 
-While the mode is on, the app requests `captive.apple.com` every 60 seconds and on every network change:
+The lid option uses `kPMSetClamshellSleepState`, a macOS power management call that needs no administrator password. The app restores the normal behavior when it quits.
+
+While the mode is on and the internet option is enabled, the app requests `captive.apple.com` every 60 seconds and on every network change:
 
 1. After about 5 minutes without a response, it allows sleep. This delay ignores short drops.
 2. When the connection returns, it blocks sleep again.
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, and `Language.swift` holds the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `Settings.swift` the settings window, `LidControl.swift` the lid option, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 

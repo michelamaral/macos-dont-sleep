@@ -7,4 +7,4 @@ pkill -x DontSleep || true
 rm -f "$HOME/Library/LaunchAgents/$label.plist"
 rm -rf "$HOME/Applications/Dont Sleep.app"
 defaults delete "$label" 2>/dev/null || true
-echo "Removido."
+echo "Removed."

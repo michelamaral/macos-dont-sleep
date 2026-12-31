@@ -19,7 +19,7 @@ plutil -lint "$agent" >/dev/null
 
 for attempt in 1 2 3 4 5; do
   launchctl bootstrap "$domain" "$agent" 2>/dev/null && break
-  [ "$attempt" = 5 ] && { echo "Não consegui ativar o item de início de sessão." >&2; exit 1; }
+  [ "$attempt" = 5 ] && { echo "Could not enable the login item." >&2; exit 1; }
   sleep 1
 done
-echo "Instalado em $app"
+echo "Installed in $app"

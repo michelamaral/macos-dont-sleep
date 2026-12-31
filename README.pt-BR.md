@@ -20,6 +20,17 @@ Clique no ícone da barra para alternar o modo. Clique com o botão direito para
 
 O app abre no início da sessão e lembra o último modo.
 
+### Configurações
+
+Clique com o botão direito no ícone e abra **Configurações…**. As opções só valem no modo **Nunca dorme**.
+
+| Opção | Padrão | O que faz |
+|---|---|---|
+| **Dormir quando ficar sem internet** | Ligada | Depois de cerca de 5 minutos sem conexão, o Mac dorme normalmente. Desligue para ignorar a internet |
+| **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
+
+Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
+
 ### Idioma
 
 O app tem português (Brasil) e inglês. Por padrão, ele segue o idioma do macOS: português se o sistema estiver em português, inglês em qualquer outro caso. Para escolher outro, clique com o botão direito e abra **Idioma**.
@@ -46,7 +57,7 @@ Depois, na pasta do projeto:
 
 ## Limites
 
-- Fechar a tampa ainda faz o Mac dormir.
+- Fechar a tampa faz o Mac dormir, a não ser com a opção da tampa ligada.
 - Se o Mac dormir sem internet, a volta da conexão não o acorda.
 - O modo também vale na bateria.
 
@@ -58,14 +69,16 @@ O app segura uma *power assertion* do macOS (`PreventUserIdleSystemSleep`), que 
 pmset -g assertions | grep "Dont Sleep"
 ```
 
-Com o modo ligado, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
+A opção da tampa usa `kPMSetClamshellSleepState`, uma chamada de energia do macOS que não pede senha de administrador. Ao sair, o app devolve o comportamento normal.
+
+Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
 
 1. Sem resposta por cerca de 5 minutos, ele libera o repouso. A tolerância ignora quedas curtas.
 2. Quando a conexão volta, ele bloqueia o repouso de novo.
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app, e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `Settings.swift`, a janela de configurações; `LidControl.swift`, a opção da tampa; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 

@@ -1,11 +1,14 @@
 import Cocoa
 import IOKit.pwr_mgt
 import Network
+import SwiftUI
 
 final class DontSleepApp: NSObject, NSApplicationDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private var assertion = IOPMAssertionID(0)
-    private var signalSource: DispatchSourceSignal?
+    private var signalSources: [DispatchSourceSignal] = []
+    private var settingsWindow: NSWindow?
+    private(set) var lid: LidControl!
     private var awake = false
     private var online = true
     private var offlineSince: Date?
@@ -20,10 +23,10 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         item.button?.target = self
         item.button?.action = #selector(clicked)
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
-        signal(SIGUSR1, SIG_IGN)
-        signalSource = DispatchSource.makeSignalSource(signal: SIGUSR1, queue: .main)
-        signalSource?.setEventHandler { [weak self] in self?.toggle() }
-        signalSource?.resume()
+        handle(SIGUSR1) { [weak self] in self?.toggle() }
+        handle(SIGTERM) { NSApp.terminate(nil) }
+        Settings.registerDefaults()
+        lid = LidControl()
         awake = UserDefaults.standard.bool(forKey: "awake")
         refresh()
         monitor.pathUpdateHandler = { [weak self] _ in self?.probe() }
@@ -33,8 +36,20 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         self.timer = timer
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        lid.hold(false)
+    }
+
+    private func handle(_ number: Int32, _ action: @escaping () -> Void) {
+        signal(number, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: number, queue: .main)
+        source.setEventHandler(handler: action)
+        source.resume()
+        signalSources.append(source)
+    }
+
     private func probe() {
-        guard awake else { return }
+        guard awake, Settings.requireInternet else { return }
         var request = URLRequest(url: probeURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
         request.httpMethod = "GET"
         session.dataTask(with: request) { [weak self] data, response, _ in
@@ -45,6 +60,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     }
 
     private func connectionChecked(_ reached: Bool) {
+        guard Settings.requireInternet else { return }
         if reached {
             offlineSince = nil
             online = true
@@ -75,8 +91,9 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         let text = Language.current.text
         let menu = NSMenu()
         add(text.normalOption, #selector(useDefault), to: menu, checked: !awake)
-        add(text.awakeOption, #selector(useAwake), to: menu, checked: awake)
+        add(Settings.requireInternet ? text.awakeOnlineOption : text.awakeOption, #selector(useAwake), to: menu, checked: awake)
         menu.addItem(.separator())
+        add(text.settings + "…", #selector(showSettings), to: menu).keyEquivalent = ","
         let languages = NSMenu()
         add("\(text.systemLanguage) (\(Language.system.name))", #selector(chooseLanguage), to: languages, checked: Language.chosen == nil)
         languages.addItem(.separator())
@@ -89,16 +106,45 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         return menu
     }
 
-    private func add(_ title: String, _ action: Selector, to menu: NSMenu, checked: Bool = false, value: String? = nil) {
+    @discardableResult
+    private func add(_ title: String, _ action: Selector, to menu: NSMenu, checked: Bool = false, value: String? = nil) -> NSMenuItem {
         let entry = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
         entry.target = self
         entry.state = checked ? .on : .off
         entry.representedObject = value
+        return entry
     }
 
     @objc func chooseLanguage(_ sender: NSMenuItem) {
         Language.chosen = (sender.representedObject as? String).flatMap(Language.init)
+        fillSettingsWindow()
         refresh()
+    }
+
+    @objc func showSettings() {
+        if settingsWindow == nil {
+            let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            settingsWindow = window
+            fillSettingsWindow()
+            window.center()
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    private func fillSettingsWindow() {
+        let text = Language.current.text
+        settingsWindow?.title = "Dont Sleep: \(text.settings)"
+        settingsWindow?.contentViewController = NSHostingController(
+            rootView: SettingsView(text: text, hasLid: LidControl.hasLid) { [weak self] in self?.settingsChanged() })
+    }
+
+    func settingsChanged() {
+        online = true
+        offlineSince = nil
+        refresh()
+        probe()
     }
 
     @objc private func useDefault() { setAwake(false) }
@@ -127,6 +173,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
             IOPMAssertionRelease(assertion)
             assertion = 0
         }
+        lid.hold(assertion != 0 && Settings.awakeWithLidClosed)
         let text = Language.current.text
         let label: String
         let symbol: String
