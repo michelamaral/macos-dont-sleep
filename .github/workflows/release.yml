@@ -38,11 +38,11 @@ jobs:
           open "/Applications/Dont Sleep.app"
           sounds="$HOME/Library/Application Support/local.michel.dont-sleep/Sounds"
           for attempt in $(seq 1 60); do
-            [ "$(ls "$sounds" 2>/dev/null | wc -l)" -eq 10 ] && break
+            [ "$(ls "$sounds" 2>/dev/null | wc -l)" -eq 20 ] && break
             sleep 2
           done
           ls -l "$sounds"
-          [ "$(ls "$sounds" | wc -l)" -eq 10 ]
+          [ "$(ls "$sounds" | wc -l)" -eq 20 ]
           pgrep -x DontSleep
           kill -USR1 "$(pgrep -x DontSleep)"
           sleep 3
