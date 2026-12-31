@@ -50,7 +50,11 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     }
 
     private func lidClosed() {
-        guard lid.isHeld else { return }
+        guard lid.isHeld, Settings.lidSound else { return }
+        playSound()
+    }
+
+    private func playSound() {
         player?.currentTime = 0
         player?.play()
     }
@@ -155,7 +159,8 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
             rootView: SettingsView(
                 status: status, text: text, hasLid: LidControl.hasLid,
                 setAwake: { [weak self] in self?.setAwake($0) },
-                changed: { [weak self] in self?.settingsChanged() }))
+                changed: { [weak self] in self?.settingsChanged() },
+                playSound: { [weak self] in self?.playSound() }))
     }
 
     func settingsChanged() {

@@ -13,10 +13,12 @@ struct SettingsView: View {
     @AppStorage(Settings.requireInternetKey) private var requireInternet = true
     @AppStorage(Settings.offlineMinutesKey) private var offlineMinutes = 5
     @AppStorage(Settings.awakeWithLidClosedKey) private var awakeWithLidClosed = false
+    @AppStorage(Settings.lidSoundKey) private var lidSound = true
     let text: Strings
     let hasLid: Bool
     let setAwake: (Bool) -> Void
     let changed: () -> Void
+    let playSound: () -> Void
 
     var body: some View {
         Form {
@@ -30,6 +32,7 @@ struct SettingsView: View {
                     Section {
                         option("laptopcomputer", .purple, text.lidTitle, text.lidDetail, $awakeWithLidClosed)
                         if awakeWithLidClosed {
+                            sound
                             Label(text.lidWarning, systemImage: "exclamationmark.triangle.fill")
                                 .font(.callout)
                                 .foregroundStyle(.orange)
@@ -72,6 +75,22 @@ struct SettingsView: View {
             Stepper(text.offlineTitle, value: minutes, in: Settings.offlineMinutesRange).labelsHidden()
             Text(minutes.wrappedValue == 1 ? text.minute : text.minutes).foregroundStyle(.secondary)
         }
+        .padding(.leading, 40)
+    }
+
+    private var sound: some View {
+        Toggle(isOn: $lidSound) {
+            HStack(spacing: 8) {
+                Text(text.soundTitle)
+                Button(action: playSound) {
+                    Image(systemName: "play.circle.fill").font(.title3)
+                }
+                .buttonStyle(.borderless)
+                .help(text.soundPreview)
+                .accessibilityLabel(text.soundPreview)
+            }
+        }
+        .toggleStyle(.switch)
         .padding(.leading, 40)
     }
 

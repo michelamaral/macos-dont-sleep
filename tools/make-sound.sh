@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-voice="${VOICE:-Samantha}"
-pace="${PACE:-125}"
-pitch="${PITCH:-1.45}"
+voice="${VOICE:-Jester}"
+pace="${PACE:-175}"
+pitch="${PITCH:-1}"
 output="${1:-build/LidClosed.m4a}"
 
 mkdir -p build

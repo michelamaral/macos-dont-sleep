@@ -32,6 +32,7 @@ struct Strings {
     let normalDetail, awakeDetail, offlineDetail, failedDetail: String
     let offlineTitle, minute, minutes: String
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
+    let soundTitle, soundPreview: String
     let language, systemLanguage, quit, hint: String
 
     static let portuguese = Strings(
@@ -48,6 +49,7 @@ struct Strings {
         lidTitle: "Ficar acordado com a tampa fechada",
         lidDetail: "O Mac continua ligado mesmo com a tampa fechada.",
         lidWarning: "Não guarde o Mac na mochila com esta opção em uso: ele pode esquentar e gastar a bateria.",
+        soundTitle: "Avisar com som ao fechar a tampa", soundPreview: "Ouvir o som",
         language: "Idioma", systemLanguage: "Idioma do sistema", quit: "Sair (volta ao padrão)",
         hint: "Clique para alternar. Clique direito para o menu.")
 
@@ -65,6 +67,7 @@ struct Strings {
         lidTitle: "Stay awake with the lid closed",
         lidDetail: "The Mac keeps running even when the lid is closed.",
         lidWarning: "Do not put the Mac in a bag while this is in use: it can overheat and drain the battery.",
+        soundTitle: "Play a sound when the lid closes", soundPreview: "Play the sound",
         language: "Language", systemLanguage: "System language", quit: "Quit (back to default)",
         hint: "Click to switch. Right-click for the menu.")
 }

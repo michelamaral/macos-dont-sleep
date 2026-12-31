@@ -29,8 +29,9 @@ Clique com o botão direito no ícone e abra **Configurações…**. A chave pri
 | **Dormir quando ficar sem internet** | Ligada | Quando a conexão cai, o Mac dorme normalmente. Desligue para ficar acordado mesmo sem conexão |
 | **Dormir depois de quanto tempo sem internet?** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
 | **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
+| **Avisar com som ao fechar a tampa** | Ligada | Toca o aviso descrito abaixo. Só aparece com a opção da tampa ligada; o botão de tocar deixa você ouvir |
 
-Com a opção da tampa em uso, fechar a tampa toca um sinal e uma voz engraçada dizendo "Don't sleep! Don't sleep!", para você saber que o Mac continua acordado. O som segue o volume do sistema.
+Com as duas opções da tampa ligadas, fechar a tampa toca um sinal e uma voz engraçada dizendo "Don't sleep! Don't sleep!", para você saber que o Mac continua acordado. O som segue o volume do sistema.
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
 
