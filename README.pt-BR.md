@@ -94,6 +94,8 @@ O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swi
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 
+As imagens da janela de configurações são desenhadas a partir do próprio app. Depois de mudar a janela, rode `./tools/make-screenshots.sh` para atualizar as duas, em inglês e em português.
+
 Os sons do app são gerados na compilação por `tools/make-sounds.sh`, com vozes que já vêm no macOS. Cada linha do script define a voz, o ritmo, o tom e a música.
 
 Para alternar o modo pelo terminal:

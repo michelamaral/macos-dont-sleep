@@ -94,6 +94,8 @@ The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swi
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 
+The settings screenshots are drawn from the app itself. After changing the window, run `./tools/make-screenshots.sh` to update them in both languages.
+
 The built-in sounds are made during the build by `tools/make-sounds.sh`, with voices that come with macOS. Each line in the script sets the voice, the pace, the pitch and the tune.
 
 To switch modes from the terminal:
