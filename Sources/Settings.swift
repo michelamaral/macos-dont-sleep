@@ -4,11 +4,14 @@ enum Settings {
     static let requireInternetKey = "requireInternet"
     static let awakeWithLidClosedKey = "awakeWithLidClosed"
     static let lidSoundKey = "lidSound"
+    static let lidSoundChoiceKey = "lidSoundChoice"
+    static let customSoundFileKey = "customSoundFile"
+    static let customSoundNameKey = "customSoundName"
     static let offlineMinutesKey = "offlineMinutes"
     static let offlineMinutesRange = 1...120
 
     static func registerDefaults() {
-        UserDefaults.standard.register(defaults: [requireInternetKey: true, awakeWithLidClosedKey: false, lidSoundKey: true, offlineMinutesKey: 5])
+        UserDefaults.standard.register(defaults: [requireInternetKey: true, awakeWithLidClosedKey: false, lidSoundKey: true, lidSoundChoiceKey: LidSound.clown.rawValue, offlineMinutesKey: 5])
     }
 
     static var requireInternet: Bool { UserDefaults.standard.bool(forKey: requireInternetKey) }
@@ -23,6 +26,7 @@ enum Settings {
         min(max(minutes, offlineMinutesRange.lowerBound), offlineMinutesRange.upperBound)
     }
 
+    static var lidSoundChoice: String { UserDefaults.standard.string(forKey: lidSoundChoiceKey) ?? LidSound.clown.rawValue }
     static var lidSound: Bool { UserDefaults.standard.bool(forKey: lidSoundKey) }
     static var awakeWithLidClosed: Bool { UserDefaults.standard.bool(forKey: awakeWithLidClosedKey) }
 }

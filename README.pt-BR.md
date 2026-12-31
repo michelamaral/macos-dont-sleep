@@ -29,9 +29,12 @@ Clique com o botão direito no ícone e abra **Configurações…**. A chave pri
 | **Dormir quando ficar sem internet** | Ligada | Quando a conexão cai, o Mac dorme normalmente. Desligue para ficar acordado mesmo sem conexão |
 | **Dormir depois de quanto tempo sem internet?** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
 | **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
-| **Avisar com som ao fechar a tampa** | Ligada | Toca o aviso descrito abaixo. Só aparece com a opção da tampa ligada; o botão de tocar deixa você ouvir |
+| **Avisar com som ao fechar a tampa** | Ligada | Toca um aviso quando a tampa fecha. Só aparece com a opção da tampa ligada |
+| **Qual som?** | Palhaço | 10 sons para escolher, ou um arquivo de áudio seu. O botão de tocar deixa você ouvir |
 
-Com as duas opções da tampa ligadas, fechar a tampa toca um sinal e uma voz engraçada dizendo "Don't sleep! Don't sleep!", para você saber que o Mac continua acordado. O som segue o volume do sistema.
+Com as duas opções da tampa ligadas, fechar a tampa toca um som, para você saber que o Mac continua acordado. Os que vêm no app têm uma musiquinha e uma voz engraçada dizendo "Don't sleep! Don't sleep!": palhaço, esquilo, robô, monstrinho, fantasma, alienígenas, debaixo d’água, gigante, vovó e coral.
+
+O seu arquivo pode ter qualquer formato de áudio que o macOS toca, como MP3, M4A, WAV ou AIFF. O app guarda uma cópia, então você pode mover ou apagar o original. O som segue o volume do sistema, toca por até 30 segundos e para quando você abre a tampa.
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
 
@@ -82,15 +85,11 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, os sons; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 
-O som da tampa é gerado na compilação por `tools/make-sound.sh`, com uma voz que já vem no macOS. Para usar outra, informe a voz, o ritmo e o tom:
-
-```bash
-VOICE=Zarvox PACE=175 PITCH=1 ./install.sh
-```
+Os sons do app são gerados na compilação por `tools/make-sounds.sh`, com vozes que já vêm no macOS. Cada linha do script define a voz, o ritmo, o tom e a música.
 
 Para alternar o modo pelo terminal:
 

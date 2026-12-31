@@ -29,9 +29,12 @@ Right-click the icon and open **Settings…**. The main switch, **Never sleep**,
 | **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to stay awake even while offline |
 | **Sleep after how long without internet?** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
 | **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
-| **Play a sound when the lid closes** | On | Plays the warning below. Only shown while the lid option is on; the play button lets you hear it |
+| **Play a sound when the lid closes** | On | Plays a warning when the lid closes. Only shown while the lid option is on |
+| **Which sound?** | Clown | 10 sounds to choose from, or an audio file of your own. The play button lets you hear it |
 
-With both lid options on, closing the lid plays a chime and a funny voice saying "Don't sleep! Don't sleep!", so you know the Mac is still awake. It follows the system volume.
+With both lid options on, closing the lid plays a sound, so you know the Mac is still awake. The built-in ones are a short tune and a funny voice saying "Don't sleep! Don't sleep!": clown, squirrel, robot, little monster, ghost, aliens, underwater, giant, grandma and choir.
+
+Your own file can be in any audio format macOS plays, such as MP3, M4A, WAV or AIFF. The app keeps a copy, so you can move or delete the original. The sound follows the system volume, plays for up to 30 seconds and stops when you open the lid.
 
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
 
@@ -82,15 +85,11 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` the sounds, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 
-The lid sound is made during the build by `tools/make-sound.sh`, with a voice that comes with macOS. To try another one, set the voice, the pace and the pitch:
-
-```bash
-VOICE=Zarvox PACE=175 PITCH=1 ./install.sh
-```
+The built-in sounds are made during the build by `tools/make-sounds.sh`, with voices that come with macOS. Each line in the script sets the voice, the pace, the pitch and the tune.
 
 To switch modes from the terminal:
 

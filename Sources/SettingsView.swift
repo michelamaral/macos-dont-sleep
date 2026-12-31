@@ -14,11 +14,14 @@ struct SettingsView: View {
     @AppStorage(Settings.offlineMinutesKey) private var offlineMinutes = 5
     @AppStorage(Settings.awakeWithLidClosedKey) private var awakeWithLidClosed = false
     @AppStorage(Settings.lidSoundKey) private var lidSound = true
+    @AppStorage(Settings.lidSoundChoiceKey) private var lidSoundChoice = LidSound.clown.rawValue
+    @AppStorage(Settings.customSoundNameKey) private var customSoundName = ""
     let text: Strings
     let hasLid: Bool
     let setAwake: (Bool) -> Void
     let changed: () -> Void
     let playSound: () -> Void
+    let chooseFile: () -> Void
 
     var body: some View {
         Form {
@@ -33,6 +36,7 @@ struct SettingsView: View {
                         option("laptopcomputer", .purple, text.lidTitle, text.lidDetail, $awakeWithLidClosed)
                         if awakeWithLidClosed {
                             sound
+                            if lidSound { soundPicker }
                             Label(text.lidWarning, systemImage: "exclamationmark.triangle.fill")
                                 .font(.callout)
                                 .foregroundStyle(.orange)
@@ -79,19 +83,44 @@ struct SettingsView: View {
     }
 
     private var sound: some View {
-        Toggle(isOn: $lidSound) {
-            HStack(spacing: 8) {
-                Text(text.soundTitle)
-                Button(action: playSound) {
-                    Image(systemName: "play.circle.fill").font(.title3)
-                }
-                .buttonStyle(.borderless)
-                .help(text.soundPreview)
-                .accessibilityLabel(text.soundPreview)
+        Toggle(text.soundTitle, isOn: $lidSound)
+            .toggleStyle(.switch)
+            .padding(.leading, 40)
+    }
+
+    private var soundPicker: some View {
+        HStack(spacing: 8) {
+            Text(text.soundChoice)
+            Spacer()
+            Picker(text.soundChoice, selection: choice) {
+                ForEach(LidSound.allCases, id: \.rawValue) { Text(text.soundNames[$0] ?? $0.rawValue).tag($0.rawValue) }
+                Divider()
+                if !customSoundName.isEmpty { Text(customSoundName.count > 24 ? customSoundName.prefix(23) + "…" : customSoundName).tag(LidSound.custom) }
+                Text(text.chooseFile).tag(Self.chooseFileTag)
             }
+            .labelsHidden()
+            .fixedSize()
+            Button(action: playSound) {
+                Image(systemName: "play.circle.fill").font(.title2)
+            }
+            .buttonStyle(.borderless)
+            .help(text.soundPreview)
+            .accessibilityLabel(text.soundPreview)
         }
-        .toggleStyle(.switch)
         .padding(.leading, 40)
+    }
+
+    private static let chooseFileTag = "choose-file"
+
+    private var choice: Binding<String> {
+        Binding(get: { lidSoundChoice }, set: { value in
+            if value == Self.chooseFileTag {
+                chooseFile()
+            } else {
+                lidSoundChoice = value
+                playSound()
+            }
+        })
     }
 
     private var minutes: Binding<Int> {

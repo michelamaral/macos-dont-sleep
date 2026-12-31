@@ -1,8 +1,8 @@
-import AVFoundation
 import Cocoa
 import IOKit.pwr_mgt
 import Network
 import SwiftUI
+import UniformTypeIdentifiers
 
 final class DontSleepApp: NSObject, NSApplicationDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -12,7 +12,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     let status = Status()
     private(set) var lid: LidControl!
     private(set) var lidWatcher: LidWatcher!
-    private(set) var player: AVAudioPlayer?
+    let sounds = LidSoundPlayer()
     private var awake = false
     private var online = true
     private var offlineSince: Date?
@@ -30,12 +30,8 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         handle(SIGTERM) { NSApp.terminate(nil) }
         Settings.registerDefaults()
         lid = LidControl()
-        lidWatcher = LidWatcher { [weak self] in self?.lidClosed() }
+        lidWatcher = LidWatcher(onClose: { [weak self] in self?.lidClosed() }, onOpen: { [weak self] in self?.sounds.stop() })
         _ = lidWatcher.start()
-        if let sound = Bundle.main.url(forResource: "LidClosed", withExtension: "m4a") {
-            player = try? AVAudioPlayer(contentsOf: sound)
-            player?.prepareToPlay()
-        }
         awake = UserDefaults.standard.bool(forKey: "awake")
         refresh()
         monitor.pathUpdateHandler = { [weak self] _ in self?.probe() }
@@ -51,12 +47,26 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
 
     private func lidClosed() {
         guard lid.isHeld, Settings.lidSound else { return }
-        playSound()
+        sounds.play()
     }
 
-    private func playSound() {
-        player?.currentTime = 0
-        player?.play()
+    private func chooseSoundFile() {
+        guard let window = settingsWindow else { return }
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.audio]
+        panel.message = Language.current.text.chooseFileMessage
+        panel.beginSheetModal(for: window) { [weak self] response in
+            guard let self, response == .OK, let url = panel.url else { return }
+            do {
+                try self.sounds.useCustom(url)
+                self.sounds.play()
+            } catch {
+                let alert = NSAlert()
+                alert.messageText = Language.current.text.badFile
+                alert.informativeText = error.localizedDescription
+                DispatchQueue.main.async { alert.beginSheetModal(for: window) }
+            }
+        }
     }
 
     private func handle(_ number: Int32, _ action: @escaping () -> Void) {
@@ -160,7 +170,8 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
                 status: status, text: text, hasLid: LidControl.hasLid,
                 setAwake: { [weak self] in self?.setAwake($0) },
                 changed: { [weak self] in self?.settingsChanged() },
-                playSound: { [weak self] in self?.playSound() }))
+                playSound: { [weak self] in self?.sounds.play() },
+                chooseFile: { [weak self] in self?.chooseSoundFile() }))
     }
 
     func settingsChanged() {

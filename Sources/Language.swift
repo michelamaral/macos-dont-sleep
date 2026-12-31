@@ -32,7 +32,8 @@ struct Strings {
     let normalDetail, awakeDetail, offlineDetail, failedDetail: String
     let offlineTitle, minute, minutes: String
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
-    let soundTitle, soundPreview: String
+    let soundTitle, soundChoice, soundPreview, chooseFile, chooseFileMessage, badFile: String
+    let soundNames: [LidSound: String]
     let language, systemLanguage, quit, hint: String
 
     static let portuguese = Strings(
@@ -49,7 +50,11 @@ struct Strings {
         lidTitle: "Ficar acordado com a tampa fechada",
         lidDetail: "O Mac continua ligado mesmo com a tampa fechada.",
         lidWarning: "Não guarde o Mac na mochila com esta opção em uso: ele pode esquentar e gastar a bateria.",
-        soundTitle: "Avisar com som ao fechar a tampa", soundPreview: "Ouvir o som",
+        soundTitle: "Avisar com som ao fechar a tampa", soundChoice: "Qual som?", soundPreview: "Ouvir o som",
+        chooseFile: "Escolher arquivo…", chooseFileMessage: "Escolha um arquivo de áudio. Ele toca por até 30 segundos.",
+        badFile: "Não consegui tocar esse arquivo.",
+        soundNames: [.clown: "Palhaço", .squirrel: "Esquilo", .robot: "Robô", .monster: "Monstrinho", .ghost: "Fantasma",
+                     .aliens: "Alienígenas", .bubbles: "Debaixo d’água", .giant: "Gigante", .grandma: "Vovó", .choir: "Coral"],
         language: "Idioma", systemLanguage: "Idioma do sistema", quit: "Sair (volta ao padrão)",
         hint: "Clique para alternar. Clique direito para o menu.")
 
@@ -67,7 +72,11 @@ struct Strings {
         lidTitle: "Stay awake with the lid closed",
         lidDetail: "The Mac keeps running even when the lid is closed.",
         lidWarning: "Do not put the Mac in a bag while this is in use: it can overheat and drain the battery.",
-        soundTitle: "Play a sound when the lid closes", soundPreview: "Play the sound",
+        soundTitle: "Play a sound when the lid closes", soundChoice: "Which sound?", soundPreview: "Play the sound",
+        chooseFile: "Choose a file…", chooseFileMessage: "Choose an audio file. It plays for up to 30 seconds.",
+        badFile: "This file could not be played.",
+        soundNames: [.clown: "Clown", .squirrel: "Squirrel", .robot: "Robot", .monster: "Little monster", .ghost: "Ghost",
+                     .aliens: "Aliens", .bubbles: "Underwater", .giant: "Giant", .grandma: "Grandma", .choir: "Choir"],
         language: "Language", systemLanguage: "System language", quit: "Quit (back to default)",
         hint: "Click to switch. Right-click for the menu.")
 }

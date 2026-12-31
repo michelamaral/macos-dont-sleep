@@ -9,9 +9,11 @@ final class LidWatcher {
     private var notifier: io_object_t = 0
     private var wasClosed = false
     private let onClose: () -> Void
+    private let onOpen: () -> Void
 
-    init(onClose: @escaping () -> Void) {
+    init(onClose: @escaping () -> Void, onOpen: @escaping () -> Void) {
         self.onClose = onClose
+        self.onOpen = onOpen
     }
 
     func start() -> Bool {
@@ -30,6 +32,7 @@ final class LidWatcher {
     func changed(closed: Bool, sleeps: Bool) {
         log.notice("lid closed=\(closed, privacy: .public) causesSleep=\(sleeps, privacy: .public)")
         if closed && !wasClosed { onClose() }
+        if !closed && wasClosed { onOpen() }
         wasClosed = closed
     }
 }
