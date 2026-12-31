@@ -35,6 +35,7 @@ struct Strings {
     let soundTitle, soundChoice, soundVolume, soundPreview, chooseFile, chooseFileMessage, badFile: String
     let soundNames: [LidSound: String]
     let language, systemLanguage, openAtLogin, quit, hint: String
+    let about, version, aboutDetail, whatsNew, website, license: String
 
     static let portuguese = Strings(
         normal: "Padrão", awake: "Nunca dorme", offline: "Sem internet", failed: "Erro",
@@ -56,7 +57,9 @@ struct Strings {
         soundNames: [.clown: "Palhaço", .squirrel: "Esquilo", .robot: "Robô", .monster: "Monstrinho", .ghost: "Fantasma",
                      .aliens: "Alienígenas", .bubbles: "Debaixo d’água", .giant: "Gigante", .grandma: "Vovó", .choir: "Coral"],
         language: "Idioma", systemLanguage: "Idioma do sistema", openAtLogin: "Abrir ao iniciar a sessão", quit: "Sair (volta ao padrão)",
-        hint: "Clique para alternar. Clique direito para o menu.")
+        hint: "Clique para alternar. Clique direito para o menu.",
+        about: "Sobre o Dont Sleep", version: "Versão", aboutDetail: "Mantém seu Mac acordado enquanto há internet.",
+        whatsNew: "Novidades", website: "Site", license: "Licença MIT.")
 
     static let english = Strings(
         normal: "Default", awake: "Never sleeps", offline: "No internet", failed: "Error",
@@ -78,5 +81,7 @@ struct Strings {
         soundNames: [.clown: "Clown", .squirrel: "Squirrel", .robot: "Robot", .monster: "Little monster", .ghost: "Ghost",
                      .aliens: "Aliens", .bubbles: "Underwater", .giant: "Giant", .grandma: "Grandma", .choir: "Choir"],
         language: "Language", systemLanguage: "System language", openAtLogin: "Open at login", quit: "Quit (back to default)",
-        hint: "Click to switch. Right-click for the menu.")
+        hint: "Click to switch. Right-click for the menu.",
+        about: "About Dont Sleep", version: "Version", aboutDetail: "Keeps your Mac awake while it is online.",
+        whatsNew: "What’s new", website: "Website", license: "MIT License.")
 }

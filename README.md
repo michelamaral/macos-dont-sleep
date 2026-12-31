@@ -20,7 +20,7 @@ Click the menu bar icon to switch modes. Right-click it to open the menu.
 | **Never sleeps** | The mode is on and the Mac is online | No; only the display turns off |
 | **No internet** | The mode is on, but the connection is down | Yes, until the connection returns |
 
-The app opens when you log in and remembers the last mode.
+The app opens when you log in and remembers the last mode. To see which version you have, right-click the icon and open **About Dont Sleep**. The [changelog](CHANGELOG.md) lists what changed in each one.
 
 ### Settings
 
@@ -105,7 +105,7 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` plays the sounds, `SoundMaker.swift` creates them, `LoginItem.swift` opens the app at login, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `AboutView.swift` the About window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` plays the sounds, `SoundMaker.swift` creates them, `LoginItem.swift` opens the app at login, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 
@@ -113,7 +113,7 @@ The settings screenshots are drawn from the app itself. After changing the windo
 
 The website is made from `site/` by `./tools/make-site.py`, which writes to `docs/`. GitHub Pages serves that folder.
 
-Every change to the app on `main` makes GitHub build it and publish the download. The version comes from `Resources/Info.plist`.
+Every change to the app on `main` makes GitHub build it and publish the download. The version comes from `Resources/Info.plist`, and the release notes from `CHANGELOG.md`. GitHub refuses to publish a changed app under a version that is already out.
 
 The built-in sounds are made on your Mac, the first time the app opens, by `SoundMaker.swift`, with voices that come with macOS. Each recipe sets the voice, the pace, the pitch and the tune.
 

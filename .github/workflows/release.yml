@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Check the version
+        run: ./tools/check-version.sh | tee "$RUNNER_TEMP/notes.md"
       - name: Build the disk image
         run: ./package.sh
       - name: Install and open the app
@@ -54,5 +56,5 @@ jobs:
           if gh release view "$version" >/dev/null 2>&1; then
             gh release upload "$version" build/Dont-Sleep.dmg --clobber
           else
-            gh release create "$version" build/Dont-Sleep.dmg --target "$GITHUB_SHA" --title "Dont Sleep $version" --generate-notes
+            gh release create "$version" build/Dont-Sleep.dmg --target "$GITHUB_SHA" --title "Dont Sleep $version" --notes-file "$RUNNER_TEMP/notes.md"
           fi

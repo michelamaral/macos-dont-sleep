@@ -20,7 +20,7 @@ Clique no ícone da barra para alternar o modo. Clique com o botão direito para
 | **Nunca dorme** | O modo está ligado e há internet | Não; só a tela apaga |
 | **Sem internet** | O modo está ligado, mas a conexão caiu | Sim, até a conexão voltar |
 
-O app abre no início da sessão e lembra o último modo.
+O app abre no início da sessão e lembra o último modo. Para ver qual é a sua versão, clique com o botão direito no ícone e abra **Sobre o Dont Sleep**. O [histórico](CHANGELOG.md) (em inglês) lista o que mudou em cada uma.
 
 ### Configurações
 
@@ -105,7 +105,7 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, que toca os sons; `SoundMaker.swift`, que cria os sons; `LoginItem.swift`, que abre o app no início da sessão; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `AboutView.swift`, a janela Sobre; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, que toca os sons; `SoundMaker.swift`, que cria os sons; `LoginItem.swift`, que abre o app no início da sessão; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 
@@ -113,7 +113,7 @@ As imagens da janela de configurações são desenhadas a partir do próprio app
 
 O site é gerado a partir de `site/` por `./tools/make-site.py`, que escreve em `docs/`. O GitHub Pages publica essa pasta.
 
-A cada mudança do app na `main`, o GitHub compila e publica o download. A versão vem de `Resources/Info.plist`.
+A cada mudança do app na `main`, o GitHub compila e publica o download. A versão vem de `Resources/Info.plist`, e as notas da versão vêm de `CHANGELOG.md`. O GitHub se recusa a publicar um app alterado com uma versão que já saiu.
 
 Os sons do app são gerados no seu Mac, na primeira vez que ele abre, por `SoundMaker.swift`, com vozes que já vêm no macOS. Cada receita define a voz, o ritmo, o tom e a música.
 

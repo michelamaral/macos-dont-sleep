@@ -9,6 +9,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     private var assertion = IOPMAssertionID(0)
     private var signalSources: [DispatchSourceSignal] = []
     private var settingsWindow: NSWindow?
+    private var aboutWindow: NSWindow?
     let status = Status()
     private(set) var lid: LidControl!
     private(set) var lidWatcher: LidWatcher!
@@ -137,6 +138,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: text.language, action: nil, keyEquivalent: "").submenu = languages
         add(text.openAtLogin, #selector(toggleLoginItem), to: menu, checked: LoginItem.isOn)
         menu.addItem(.separator())
+        add(text.about, #selector(showAbout), to: menu)
         add(text.quit, #selector(quitApp), to: menu)
         return menu
     }
@@ -153,19 +155,44 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     @objc func chooseLanguage(_ sender: NSMenuItem) {
         Language.chosen = (sender.representedObject as? String).flatMap(Language.init)
         fillSettingsWindow()
+        fillAboutWindow()
         refresh()
     }
 
     @objc func showSettings() {
         if settingsWindow == nil {
-            let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.isReleasedWhenClosed = false
-            settingsWindow = window
+            settingsWindow = makeWindow()
             fillSettingsWindow()
-            window.center()
+            settingsWindow?.center()
         }
+        show(settingsWindow)
+    }
+
+    @objc func showAbout() {
+        if aboutWindow == nil {
+            aboutWindow = makeWindow()
+            fillAboutWindow()
+            aboutWindow?.center()
+        }
+        show(aboutWindow)
+    }
+
+    private func makeWindow() -> NSWindow {
+        let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        return window
+    }
+
+    private func show(_ window: NSWindow?) {
         NSApp.activate(ignoringOtherApps: true)
-        settingsWindow?.makeKeyAndOrderFront(nil)
+        window?.makeKeyAndOrderFront(nil)
+    }
+
+    private func fillAboutWindow() {
+        let language = Language.current
+        aboutWindow?.title = language.text.about
+        aboutWindow?.contentViewController = NSHostingController(
+            rootView: AboutView(text: language.text, websitePath: language == .portuguese ? "pt-BR/" : ""))
     }
 
     private func fillSettingsWindow() {
