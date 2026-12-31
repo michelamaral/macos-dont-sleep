@@ -8,11 +8,12 @@ enum LidSound: String, CaseIterable {
     var url: URL? { Bundle.main.url(forResource: rawValue, withExtension: "m4a", subdirectory: "Sounds") }
 }
 
-final class LidSoundPlayer {
+final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
     static let longestPlay: TimeInterval = 30
     var volume: Float = 1
     private(set) var player: AVAudioPlayer?
     private var stopTimer: Timer?
+    private let output = OutputVolume()
 
     private static var folder: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -31,12 +32,14 @@ final class LidSoundPlayer {
         return (LidSound(rawValue: choice) ?? .clown).url
     }
 
-    func play() {
+    func play(alwaysAudible: Bool = false) {
         stop()
         guard let url = Self.selectedURL,
               let player = (try? AVAudioPlayer(contentsOf: url)) ?? LidSound.clown.url.flatMap({ try? AVAudioPlayer(contentsOf: $0) })
         else { return }
         player.volume = volume
+        player.delegate = self
+        if alwaysAudible { output.makeAudible() }
         player.play()
         self.player = player
         let timer = Timer(timeInterval: Self.longestPlay, repeats: false) { [weak self] _ in self?.stop() }
@@ -49,6 +52,13 @@ final class LidSoundPlayer {
         stopTimer = nil
         player?.stop()
         player = nil
+        output.restore()
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            if self?.player === player { self?.stop() }
+        }
     }
 
     func useCustom(_ source: URL) throws {

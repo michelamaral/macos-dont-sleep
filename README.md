@@ -34,7 +34,9 @@ Right-click the icon and open **Settings…**. The main switch, **Never sleep**,
 
 With both lid options on, closing the lid plays a sound, so you know the Mac is still awake. The built-in ones are a short tune and a funny voice saying "Don't sleep! Don't sleep!": clown, squirrel, robot, little monster, ghost, aliens, underwater, giant, grandma and choir.
 
-Your own file can be in any audio format macOS plays, such as MP3, M4A, WAV or AIFF. The app keeps a copy, so you can move or delete the original. The sound follows the system volume, plays for up to 30 seconds and stops when you open the lid.
+Your own file can be in any audio format macOS plays, such as MP3, M4A, WAV or AIFF. The app keeps a copy, so you can move or delete the original. The sound plays for up to 30 seconds and stops when you open the lid.
+
+If the Mac is muted or below 50% volume, the app unmutes it and raises the volume to 50% while the sound plays, then puts everything back. A volume above 50% is left alone. The play button in the settings uses the current volume.
 
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
 

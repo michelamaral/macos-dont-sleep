@@ -34,7 +34,9 @@ Clique com o botão direito no ícone e abra **Configurações…**. A chave pri
 
 Com as duas opções da tampa ligadas, fechar a tampa toca um som, para você saber que o Mac continua acordado. Os que vêm no app têm uma musiquinha e uma voz engraçada dizendo "Don't sleep! Don't sleep!": palhaço, esquilo, robô, monstrinho, fantasma, alienígenas, debaixo d’água, gigante, vovó e coral.
 
-O seu arquivo pode ter qualquer formato de áudio que o macOS toca, como MP3, M4A, WAV ou AIFF. O app guarda uma cópia, então você pode mover ou apagar o original. O som segue o volume do sistema, toca por até 30 segundos e para quando você abre a tampa.
+O seu arquivo pode ter qualquer formato de áudio que o macOS toca, como MP3, M4A, WAV ou AIFF. O app guarda uma cópia, então você pode mover ou apagar o original. O som toca por até 30 segundos e para quando você abre a tampa.
+
+Se o Mac estiver no mudo ou abaixo de 50% de volume, o app tira do mudo e sobe para 50% enquanto o som toca, e depois devolve tudo como estava. Um volume acima de 50% não é alterado. O botão de tocar das configurações usa o volume atual.
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
 
