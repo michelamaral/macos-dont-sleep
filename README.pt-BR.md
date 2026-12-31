@@ -24,7 +24,7 @@ O app abre no início da sessão e lembra o último modo.
 
 Clique com o botão direito no ícone e abra **Configurações…**. A chave principal, **Nunca dormir**, muda o modo. As opções abaixo só aparecem enquanto ela está ligada.
 
-<p align="center"><img src="Resources/settings.png" width="500" alt="A janela de configurações do Dont Sleep em inglês, com as opções de internet, tampa e som"></p>
+<p align="center"><img src="Resources/settings.pt-BR.png" width="500" alt="A janela de configurações do Dont Sleep, com as opções de internet, tampa e som"></p>
 
 | Opção | Padrão | O que faz |
 |---|---|---|
