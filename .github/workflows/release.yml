@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Sources/**"
+      - "Resources/AppIcon.icns"
+      - "Resources/Info.plist"
+      - "build.sh"
+      - "package.sh"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the disk image
+        run: ./package.sh
+      - name: Install and open the app
+        run: |
+          hdiutil attach -quiet -nobrowse -mountpoint /tmp/dont-sleep build/Dont-Sleep.dmg
+          cp -R "/tmp/dont-sleep/Dont Sleep.app" /Applications/
+          hdiutil detach -quiet /tmp/dont-sleep
+          codesign --verify --strict "/Applications/Dont Sleep.app"
+          lipo -archs "/Applications/Dont Sleep.app/Contents/MacOS/DontSleep"
+          open "/Applications/Dont Sleep.app"
+          sounds="$HOME/Library/Application Support/local.michel.dont-sleep/Sounds"
+          for attempt in $(seq 1 60); do
+            [ "$(ls "$sounds" 2>/dev/null | wc -l)" -eq 10 ] && break
+            sleep 2
+          done
+          ls -l "$sounds"
+          [ "$(ls "$sounds" | wc -l)" -eq 10 ]
+          pgrep -x DontSleep
+          kill -USR1 "$(pgrep -x DontSleep)"
+          sleep 3
+          pmset -g assertions | grep "Dont Sleep"
+          defaults read local.michel.dont-sleep loginItemDecided
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            gh release upload "$version" build/Dont-Sleep.dmg --clobber
+          else
+            gh release create "$version" build/Dont-Sleep.dmg --target "$GITHUB_SHA" --title "Dont Sleep $version" --generate-notes
+          fi

@@ -6,6 +6,8 @@
 
 A macOS menu bar app that keeps your Mac awake while it is online.
 
+**[Download for Mac](https://github.com/michelamaral/macos-dont-sleep/releases/latest/download/Dont-Sleep.dmg)** · [Website](https://michelamaral.github.io/macos-dont-sleep/)
+
 It is meant for a Mac you need to reach remotely. When the internet goes down, staying awake only drains the battery, so the app lets the Mac sleep.
 
 ## Usage
@@ -49,6 +51,18 @@ The app is available in English and Brazilian Portuguese. By default it follows 
 
 ## Installation
 
+You need macOS 14 or later, on an Apple or Intel Mac.
+
+1. Download [Dont-Sleep.dmg](https://github.com/michelamaral/macos-dont-sleep/releases/latest/download/Dont-Sleep.dmg), open it and drag **Dont Sleep** to **Applications**.
+2. Open the app. The first time, macOS blocks it because it is not registered with Apple. Close the warning, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+3. In the settings window that opens, turn on **Never sleep**.
+
+The app opens at login. To change that, right-click the icon and use **Open at login**.
+
+To remove it, turn off **Open at login**, quit the app and drag it from **Applications** to the Trash.
+
+### Build it yourself
+
 You need the Xcode Command Line Tools:
 
 ```bash
@@ -65,6 +79,7 @@ Then, in the project folder:
 |---|---|
 | `./install.sh` | Builds the app, installs it in `~/Applications` and opens it at login. Run it again to update |
 | `./build.sh` | Only builds, into `build/` |
+| `./package.sh` | Builds for Apple and Intel Macs and creates `build/Dont-Sleep.dmg` |
 | `./uninstall.sh` | Removes the app, the login item and the saved preferences |
 
 ## Limitations
@@ -90,13 +105,17 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` the sounds, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, `LidSound.swift` plays the sounds, `SoundMaker.swift` creates them, `LoginItem.swift` opens the app at login, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 
-The settings screenshots are drawn from the app itself. After changing the window, run `./tools/make-screenshots.sh` to update them in both languages.
+The settings screenshots are drawn from the app itself. After changing the window, run `./tools/make-screenshots.sh` to update them in both languages, here and on the website.
 
-The built-in sounds are made during the build by `tools/make-sounds.sh`, with voices that come with macOS. Each line in the script sets the voice, the pace, the pitch and the tune.
+The website is made from `site/` by `./tools/make-site.py`, which writes to `docs/`. GitHub Pages serves that folder.
+
+Every change to the app on `main` makes GitHub build it and publish the download. The version comes from `Resources/Info.plist`.
+
+The built-in sounds are made on your Mac, the first time the app opens, by `SoundMaker.swift`, with voices that come with macOS. Each recipe sets the voice, the pace, the pitch and the tune.
 
 To switch modes from the terminal:
 

@@ -34,7 +34,7 @@ struct Strings {
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
     let soundTitle, soundChoice, soundVolume, soundPreview, chooseFile, chooseFileMessage, badFile: String
     let soundNames: [LidSound: String]
-    let language, systemLanguage, quit, hint: String
+    let language, systemLanguage, openAtLogin, quit, hint: String
 
     static let portuguese = Strings(
         normal: "Padrão", awake: "Nunca dorme", offline: "Sem internet", failed: "Erro",
@@ -55,7 +55,7 @@ struct Strings {
         badFile: "Não consegui tocar esse arquivo.",
         soundNames: [.clown: "Palhaço", .squirrel: "Esquilo", .robot: "Robô", .monster: "Monstrinho", .ghost: "Fantasma",
                      .aliens: "Alienígenas", .bubbles: "Debaixo d’água", .giant: "Gigante", .grandma: "Vovó", .choir: "Coral"],
-        language: "Idioma", systemLanguage: "Idioma do sistema", quit: "Sair (volta ao padrão)",
+        language: "Idioma", systemLanguage: "Idioma do sistema", openAtLogin: "Abrir ao iniciar a sessão", quit: "Sair (volta ao padrão)",
         hint: "Clique para alternar. Clique direito para o menu.")
 
     static let english = Strings(
@@ -77,6 +77,6 @@ struct Strings {
         badFile: "This file could not be played.",
         soundNames: [.clown: "Clown", .squirrel: "Squirrel", .robot: "Robot", .monster: "Little monster", .ghost: "Ghost",
                      .aliens: "Aliens", .bubbles: "Underwater", .giant: "Giant", .grandma: "Grandma", .choir: "Choir"],
-        language: "Language", systemLanguage: "System language", quit: "Quit (back to default)",
+        language: "Language", systemLanguage: "System language", openAtLogin: "Open at login", quit: "Quit (back to default)",
         hint: "Click to switch. Right-click for the menu.")
 }

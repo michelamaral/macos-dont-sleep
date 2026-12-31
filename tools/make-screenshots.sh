@@ -10,3 +10,4 @@ done
 mkdir -p build
 swiftc "${sources[@]}" tools/screenshots/main.swift -o build/make-screenshots
 build/make-screenshots
+tools/make-site.py

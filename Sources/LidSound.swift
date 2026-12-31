@@ -5,17 +5,18 @@ enum LidSound: String, CaseIterable {
 
     static let custom = "custom"
 
-    var url: URL? { Bundle.main.url(forResource: rawValue, withExtension: "m4a", subdirectory: "Sounds") }
+    var url: URL { LidSoundPlayer.folder.appendingPathComponent("Sounds/\(rawValue).m4a") }
 }
 
 final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
     static let longestPlay: TimeInterval = 30
+    private static let spare = URL(fileURLWithPath: "/System/Library/Sounds/Funk.aiff")
     var volume: Float = 1
     private(set) var player: AVAudioPlayer?
     private var stopTimer: Timer?
     private let output = OutputVolume()
 
-    private static var folder: URL {
+    static var folder: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent(Bundle.main.bundleIdentifier ?? "local.michel.dont-sleep")
     }
@@ -26,7 +27,7 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
-    static var selectedURL: URL? {
+    static var selectedURL: URL {
         let choice = Settings.lidSoundChoice
         if choice == LidSound.custom, let customURL { return customURL }
         return (LidSound(rawValue: choice) ?? .clown).url
@@ -34,9 +35,8 @@ final class LidSoundPlayer: NSObject, AVAudioPlayerDelegate {
 
     func play() {
         stop()
-        guard let url = Self.selectedURL,
-              let player = (try? AVAudioPlayer(contentsOf: url)) ?? LidSound.clown.url.flatMap({ try? AVAudioPlayer(contentsOf: $0) })
-        else { return }
+        let options = [Self.selectedURL, LidSound.clown.url, Self.spare]
+        guard let player = options.lazy.compactMap({ try? AVAudioPlayer(contentsOf: $0) }).first else { return }
         player.volume = volume
         player.delegate = self
         output.use(Settings.lidSoundVolume)

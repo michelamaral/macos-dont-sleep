@@ -28,7 +28,10 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         handle(SIGUSR1) { [weak self] in self?.toggle() }
         handle(SIGTERM) { NSApp.terminate(nil) }
+        let firstLaunch = UserDefaults.standard.object(forKey: "awake") == nil
         Settings.registerDefaults()
+        SoundMaker.makeMissing()
+        LoginItem.enableOnFirstLaunch()
         lid = LidControl()
         lidWatcher = LidWatcher(onClose: { [weak self] in self?.lidClosed() }, onOpen: { [weak self] in self?.sounds.stop() })
         _ = lidWatcher.start()
@@ -39,6 +42,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in self?.probe() }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+        if firstLaunch { showSettings() }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -131,6 +135,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
             add(language.name, #selector(chooseLanguage), to: languages, checked: Language.chosen == language, value: language.rawValue)
         }
         menu.addItem(withTitle: text.language, action: nil, keyEquivalent: "").submenu = languages
+        add(text.openAtLogin, #selector(toggleLoginItem), to: menu, checked: LoginItem.isOn)
         menu.addItem(.separator())
         add(text.quit, #selector(quitApp), to: menu)
         return menu
@@ -184,6 +189,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
 
     @objc private func useDefault() { setAwake(false) }
     @objc private func useAwake() { setAwake(true) }
+    @objc private func toggleLoginItem() { LoginItem.set(!LoginItem.isOn) }
     @objc private func quitApp() { NSApp.terminate(nil) }
     private func toggle() { setAwake(!awake) }
 

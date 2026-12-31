@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<meta name="theme-color" content="#5546d6">
+<link rel="canonical" href="$base$path">
+<link rel="alternate" hreflang="en" href="$base">
+<link rel="alternate" hreflang="pt-BR" href="${base}pt-BR/">
+<link rel="alternate" hreflang="x-default" href="$base">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$base$path">
+<meta property="og:image" content="$base$card">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="$locale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}icon.png">
+<link rel="apple-touch-icon" href="${root}icon.png">
+<script>$redirect</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="${root}style.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="wrap">
+    <a class="brand" href="./"><img src="${root}icon.png" width="44" height="44" alt="">Dont Sleep</a>
+    <a class="nav" href="$other_path" lang="$other_lang" hreflang="$other_lang">$other_name</a>
+    <a class="nav" href="$repo">GitHub</a>
+  </nav>
+  <div class="wrap first">
+    <div class="pitch">
+      <h1>$headline</h1>
+      <p>$lead</p>
+      <div class="actions">
+        <a class="button" href="$download">$cta</a>
+        <a class="quiet" href="#install">$cta_how</a>
+      </div>
+      <p class="small">$facts</p>
+    </div>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 640 500" role="img" aria-label="$scene">
+        <defs>
+          <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe49a"/><stop offset="1" stop-color="#ffc247"/></linearGradient>
+          <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d2f7"/></linearGradient>
+          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f7cff"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eceaf6"/><stop offset="1" stop-color="#aaa5c6"/></linearGradient>
+        </defs>
+        <path fill="url(#moon)" d="M470 28a92 92 0 1 0 74 128a76 76 0 1 1-74-128z"/>
+        <g fill="#fff"><path d="M92 78q3 17 20 20q-17 3-20 20q-3-17-20-20q17-3 20-20z"/><path d="M590 52q2 11 13 13q-11 2-13 13q-2-11-13-13q11-2 13-13z"/><path d="M300 22q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z"/><circle cx="196" cy="58" r="3"/><circle cx="34" cy="190" r="3"/><circle cx="606" cy="236" r="3"/></g>
+        <ellipse cx="320" cy="446" rx="310" ry="30" fill="#150c40"/>
+        <g class="lid">
+          <rect x="70" y="146" width="380" height="272" rx="18" fill="#231a52"/>
+          <rect x="82" y="158" width="356" height="248" rx="8" fill="url(#screen)"/>
+          <path d="M82 330q90-70 178-20t178-30v118a8 8 0 0 1-8 8H90a8 8 0 0 1-8-8z" fill="#4b3cc4" opacity=".55"/>
+          <path d="M82 180v-14a8 8 0 0 1 8-8h340a8 8 0 0 1 8 8v14z" fill="#fff" opacity=".9"/>
+          <text x="428" y="174" text-anchor="end" font-size="13" font-weight="600" fill="#231a52">☕ $menu</text>
+        </g>
+        <path d="M34 418h452l-14 20a12 12 0 0 1-10 5H58a12 12 0 0 1-10-5z" fill="url(#metal)"/>
+        <path d="M34 412h452v8H34z" fill="#f7f6fc"/>
+        <path d="M220 418h80q-2 8-10 8h-60q-8 0-10-8z" fill="#8f89b3"/>
+        <g class="mug">
+          <path d="M582 330h14a36 36 0 0 1 0 72h-26" fill="none" stroke="#cfc6f4" stroke-width="16"/>
+          <path d="M452 302h134a8 8 0 0 1 8 8v62a72 72 0 0 1-72 72h-6a72 72 0 0 1-72-72v-62a8 8 0 0 1 8-8z" fill="url(#cup)"/>
+          <g class="eyes"><circle cx="490" cy="354" r="18" fill="#231a52"/><circle cx="548" cy="354" r="18" fill="#231a52"/><circle cx="496" cy="347" r="6" fill="#fff"/><circle cx="554" cy="347" r="6" fill="#fff"/></g>
+          <path class="smile" d="M507 382q12 13 24 0" fill="none" stroke="#231a52" stroke-width="6" stroke-linecap="round"/>
+          <ellipse class="shout" cx="519" cy="394" rx="13" ry="17" fill="#231a52"/>
+        </g>
+        <g class="bubble"><path d="M250 196h232a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22h-4l12 26-44-26H250a22 22 0 0 1-22-22v-34a22 22 0 0 1 22-22z" fill="#fff"/><text x="366" y="245" text-anchor="middle" font-size="29" font-weight="600" fill="#231a52">Don't sleep!</text></g>
+      </svg>
+      <button class="try" id="lid" type="button" aria-pressed="false" data-close="$lid_close" data-open="$lid_open">$lid_close</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="uses">
+  <div class="wrap">
+    <h2>$uses_title</h2>
+    <div class="three">
+      <div><h3>$use1_title</h3><p>$use1</p></div>
+      <div><h3>$use2_title</h3><p>$use2</p></div>
+      <div><h3>$use3_title</h3><p>$use3</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap split">
+    <img src="${root}$shot" width="1224" height="$shot_height" alt="$shot_alt" loading="lazy">
+    <div>
+      <h2>$features_title</h2>
+      <dl>
+        <dt>$f1_title</dt><dd>$f1</dd>
+        <dt>$f2_title</dt><dd>$f2</dd>
+        <dt>$f3_title</dt><dd>$f3</dd>
+        <dt>$f4_title</dt><dd>$f4</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>$install_title</h2>
+    <ol>
+      <li><h3>$step1_title</h3><p>$step1</p></li>
+      <li><h3>$step2_title</h3><p>$step2</p></li>
+      <li><h3>$step3_title</h3><p>$step3</p></li>
+    </ol>
+    <p class="actions"><a class="button" href="$download">$cta</a></p>
+    <p class="small">$install_why</p>
+    <details>
+      <summary>$dev_title</summary>
+      <p>$dev</p>
+      <div class="command">
+        <pre tabindex="0"><code id="command">git clone $repo.git &amp;&amp; cd macos-dont-sleep &amp;&amp; ./install.sh</code></pre>
+        <button class="button" id="copy" type="button" data-done="$copied" data-fail="$copy_fail">$copy</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>$faq_title</h2>
+    <details open><summary>$q1</summary><p>$a1</p></details>
+    <details><summary>$q2</summary><p>$a2</p></details>
+    <details><summary>$q3</summary><p>$a3</p></details>
+    <details><summary>$q4</summary><p>$a4</p></details>
+    <details><summary>$q5</summary><p>$a5</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>$footer</span>
+    <a href="$repo">GitHub</a>
+    <a href="$repo/issues">$report</a>
+    <a href="$other_path" lang="$other_lang" hreflang="$other_lang">$other_name</a>
+  </div>
+</footer>
+<script src="${root}page.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 App de barra de menu para macOS que impede o Mac de dormir enquanto há internet.
 
+**[Baixar para Mac](https://github.com/michelamaral/macos-dont-sleep/releases/latest/download/Dont-Sleep.dmg)** · [Site](https://michelamaral.github.io/macos-dont-sleep/pt-BR/)
+
 Serve para deixar um Mac acessível à distância. Se a internet cai, ficar acordado só gasta bateria, então o app deixa o Mac dormir.
 
 ## Uso
@@ -49,6 +51,18 @@ O app tem português (Brasil) e inglês. Por padrão, ele segue o idioma do macO
 
 ## Instalação
 
+Você precisa do macOS 14 ou mais novo, em um Mac Apple ou Intel.
+
+1. Baixe o [Dont-Sleep.dmg](https://github.com/michelamaral/macos-dont-sleep/releases/latest/download/Dont-Sleep.dmg), abra e arraste o **Dont Sleep** para **Aplicativos**.
+2. Abra o app. Na primeira vez, o macOS bloqueia, porque o app não é registrado na Apple. Feche o aviso, abra **Ajustes do Sistema → Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim**.
+3. Na janela de configurações que abre, ligue **Nunca dormir**.
+
+O app abre no início da sessão. Para mudar isso, clique com o botão direito no ícone e use **Abrir ao iniciar a sessão**.
+
+Para remover, desligue **Abrir ao iniciar a sessão**, saia do app e arraste-o de **Aplicativos** para o Lixo.
+
+### Compilar você mesmo
+
 Requer as Command Line Tools do Xcode:
 
 ```bash
@@ -65,6 +79,7 @@ Depois, na pasta do projeto:
 |---|---|
 | `./install.sh` | Compila, instala em `~/Applications` e ativa a abertura no início da sessão. Rode de novo para atualizar |
 | `./build.sh` | Só compila, em `build/` |
+| `./package.sh` | Compila para Macs Apple e Intel e cria `build/Dont-Sleep.dmg` |
 | `./uninstall.sh` | Remove o app, o item de início e as preferências salvas |
 
 ## Limites
@@ -90,13 +105,17 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, os sons; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; `LidSound.swift`, que toca os sons; `SoundMaker.swift`, que cria os sons; `LoginItem.swift`, que abre o app no início da sessão; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 
-As imagens da janela de configurações são desenhadas a partir do próprio app. Depois de mudar a janela, rode `./tools/make-screenshots.sh` para atualizar as duas, em inglês e em português.
+As imagens da janela de configurações são desenhadas a partir do próprio app. Depois de mudar a janela, rode `./tools/make-screenshots.sh` para atualizar as duas, em inglês e em português, aqui e no site.
 
-Os sons do app são gerados na compilação por `tools/make-sounds.sh`, com vozes que já vêm no macOS. Cada linha do script define a voz, o ritmo, o tom e a música.
+O site é gerado a partir de `site/` por `./tools/make-site.py`, que escreve em `docs/`. O GitHub Pages publica essa pasta.
+
+A cada mudança do app na `main`, o GitHub compila e publica o download. A versão vem de `Resources/Info.plist`.
+
+Os sons do app são gerados no seu Mac, na primeira vez que ele abre, por `SoundMaker.swift`, com vozes que já vêm no macOS. Cada receita define a voz, o ritmo, o tom e a música.
 
 Para alternar o modo pelo terminal:
 
