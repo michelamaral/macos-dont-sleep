@@ -1,10 +1,11 @@
-import Foundation
+import Cocoa
 import IOKit
 import IOKit.pwr_mgt
 
 final class LidControl {
     private(set) var isHeld = false
     private var timer: Timer?
+    private var wakeObserver: NSObjectProtocol?
 
     static var hasLid: Bool {
         let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
@@ -13,6 +14,10 @@ final class LidControl {
     }
 
     init() {
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self, self.isHeld else { return }
+            _ = self.send(true)
+        }
         if UserDefaults.standard.bool(forKey: "lidHeld") {
             isHeld = true
             hold(false)
@@ -27,7 +32,7 @@ final class LidControl {
         timer?.invalidate()
         timer = nil
         guard wanted else { return }
-        let timer = Timer(timeInterval: 15, repeats: true) { [weak self] _ in _ = self?.send(true) }
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in _ = self?.send(true) }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
     }

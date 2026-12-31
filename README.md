@@ -78,7 +78,7 @@ The app holds a macOS power assertion (`PreventUserIdleSystemSleep`), which bloc
 pmset -g assertions | grep "Dont Sleep"
 ```
 
-The lid option uses `kPMSetClamshellSleepState`, a macOS power management call that needs no administrator password. The app restores the normal behavior when it quits.
+The lid option uses `kPMSetClamshellSleepState`, a macOS power management call that needs no administrator password. macOS clears it when the Mac wakes up, so the app sends it again every second. The app restores the normal behavior when it quits.
 
 While the mode is on and the internet option is enabled, the app requests `captive.apple.com` every 60 seconds and on every network change:
 

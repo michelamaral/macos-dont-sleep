@@ -78,7 +78,7 @@ O app segura uma *power assertion* do macOS (`PreventUserIdleSystemSleep`), que 
 pmset -g assertions | grep "Dont Sleep"
 ```
 
-A opção da tampa usa `kPMSetClamshellSleepState`, uma chamada de energia do macOS que não pede senha de administrador. Ao sair, o app devolve o comportamento normal.
+A opção da tampa usa `kPMSetClamshellSleepState`, uma chamada de energia do macOS que não pede senha de administrador. O macOS apaga esse ajuste quando o Mac acorda, então o app o reenvia a cada segundo. Ao sair, o app devolve o comportamento normal.
 
 Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a cada 60 segundos e a cada mudança de rede:
 
