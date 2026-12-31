@@ -30,6 +30,8 @@ Right-click the icon and open **Settings…**. The main switch, **Never sleep**,
 | **Sleep after how long without internet?** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
 | **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
 
+With the lid option in use, closing the lid plays a chime and a funny voice saying "Don't sleep! Don't sleep!", so you know the Mac is still awake. It follows the system volume.
+
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
 
 ### Language
@@ -79,9 +81,15 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, `LidWatcher.swift` the lid sensor, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
+
+The lid sound is made during the build by `tools/make-sound.sh`, with a voice that comes with macOS. To try another one, set the voice, the pace and the pitch:
+
+```bash
+VOICE=Zarvox PACE=175 PITCH=1 ./install.sh
+```
 
 To switch modes from the terminal:
 

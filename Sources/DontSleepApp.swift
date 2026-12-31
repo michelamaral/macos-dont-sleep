@@ -1,3 +1,4 @@
+import AVFoundation
 import Cocoa
 import IOKit.pwr_mgt
 import Network
@@ -10,6 +11,8 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindow?
     let status = Status()
     private(set) var lid: LidControl!
+    private(set) var lidWatcher: LidWatcher!
+    private(set) var player: AVAudioPlayer?
     private var awake = false
     private var online = true
     private var offlineSince: Date?
@@ -27,6 +30,12 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         handle(SIGTERM) { NSApp.terminate(nil) }
         Settings.registerDefaults()
         lid = LidControl()
+        lidWatcher = LidWatcher { [weak self] in self?.lidClosed() }
+        _ = lidWatcher.start()
+        if let sound = Bundle.main.url(forResource: "LidClosed", withExtension: "m4a") {
+            player = try? AVAudioPlayer(contentsOf: sound)
+            player?.prepareToPlay()
+        }
         awake = UserDefaults.standard.bool(forKey: "awake")
         refresh()
         monitor.pathUpdateHandler = { [weak self] _ in self?.probe() }
@@ -38,6 +47,12 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         lid.hold(false)
+    }
+
+    private func lidClosed() {
+        guard lid.isHeld else { return }
+        player?.currentTime = 0
+        player?.play()
     }
 
     private func handle(_ number: Int32, _ action: @escaping () -> Void) {

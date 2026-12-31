@@ -30,6 +30,8 @@ Clique com o botão direito no ícone e abra **Configurações…**. A chave pri
 | **Dormir depois de quanto tempo sem internet?** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
 | **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
 
+Com a opção da tampa em uso, fechar a tampa toca um sinal e uma voz engraçada dizendo "Don't sleep! Don't sleep!", para você saber que o Mac continua acordado. O som segue o volume do sistema.
+
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
 
 ### Idioma
@@ -79,9 +81,15 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; `LidWatcher.swift`, o sensor da tampa; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
+
+O som da tampa é gerado na compilação por `tools/make-sound.sh`, com uma voz que já vem no macOS. Para usar outra, informe a voz, o ritmo e o tom:
+
+```bash
+VOICE=Zarvox PACE=175 PITCH=1 ./install.sh
+```
 
 Para alternar o modo pelo terminal:
 
