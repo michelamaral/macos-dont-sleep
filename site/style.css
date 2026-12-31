@@ -32,14 +32,14 @@ nav{display:flex;align-items:center;gap:8px 24px;padding-block:18px}
 .lid{transform-origin:260px 418px;transition:transform .45s cubic-bezier(.5,0,.8,.4)}
 .mug{transform-origin:519px 444px}
 .eyes{transform-origin:519px 354px;transition:transform .2s}
-.bubble{opacity:0;transform:scale(.6);transform-origin:480px 300px;transition:.25s}
+.bubble{opacity:0;transform:scale(.6);transform-origin:480px 300px;transition:.12s}
 .shout{opacity:0}
 .closed .lid{transform:scaleY(.03)}
 .loud .bubble{opacity:1;transform:none}
 .loud .shout{opacity:1}
 .loud .smile{opacity:0}
 .loud .eyes{transform:scale(1.22)}
-.loud .mug{animation:shake .28s 7}
+.loud .mug{animation:shake .28s infinite}
 @keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
 .uses,.features,.install,.faq{padding-block:clamp(52px,7vw,96px)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:34px}
