@@ -22,12 +22,12 @@ The app opens when you log in and remembers the last mode.
 
 ### Settings
 
-Right-click the icon and open **Settings…**. The options only apply in **Never sleeps** mode.
+Right-click the icon and open **Settings…**. The main switch, **Never sleep**, changes the mode. The options below appear only while it is on.
 
 | Option | Default | What it does |
 |---|---|---|
-| **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to ignore the connection |
-| **Time offline before sleeping** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
+| **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to stay awake even while offline |
+| **Sleep after how long without internet?** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
 | **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
 
 Do not put the Mac in a bag while the lid option is in use: it can overheat and drain the battery.
@@ -79,7 +79,7 @@ While the mode is on and the internet option is enabled, the app requests `capti
 
 ## Development
 
-The code is in `Sources/`: `DontSleepApp.swift` holds the app, `Settings.swift` the settings window, `LidControl.swift` the lid option, and `Language.swift` the text for each language.
+The code is in `Sources/`: `DontSleepApp.swift` holds the app, `SettingsView.swift` the settings window, `Settings.swift` the saved options, `LidControl.swift` the lid option, and `Language.swift` the text for each language.
 
 The icon is drawn in code, in `tools/make-icon.swift`. After changing it, generate the files with `./tools/make-icon.sh` and run `./install.sh`.
 

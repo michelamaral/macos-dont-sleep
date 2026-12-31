@@ -22,12 +22,12 @@ O app abre no início da sessão e lembra o último modo.
 
 ### Configurações
 
-Clique com o botão direito no ícone e abra **Configurações…**. As opções só valem no modo **Nunca dorme**.
+Clique com o botão direito no ícone e abra **Configurações…**. A chave principal, **Nunca dormir**, muda o modo. As opções abaixo só aparecem enquanto ela está ligada.
 
 | Opção | Padrão | O que faz |
 |---|---|---|
-| **Dormir quando ficar sem internet** | Ligada | Quando a conexão cai, o Mac dorme normalmente. Desligue para ignorar a internet |
-| **Tempo sem conexão antes de dormir** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
+| **Dormir quando ficar sem internet** | Ligada | Quando a conexão cai, o Mac dorme normalmente. Desligue para ficar acordado mesmo sem conexão |
+| **Dormir depois de quanto tempo sem internet?** | 5 min | Quanto esperar antes de liberar o repouso, de 1 a 120 minutos |
 | **Ficar acordado com a tampa fechada** | Desligada | Mantém o Mac ligado com a tampa fechada. Experimental. Só aparece em Macs com tampa |
 
 Não guarde o Mac na mochila com a opção da tampa em uso: ele pode esquentar e gastar a bateria.
@@ -79,7 +79,7 @@ Com o modo e a opção da internet ligados, o app consulta `captive.apple.com` a
 
 ## Desenvolvimento
 
-O código está em `Sources/`: `DontSleepApp.swift` tem o app; `Settings.swift`, a janela de configurações; `LidControl.swift`, a opção da tampa; e `Language.swift`, os textos em cada idioma.
+O código está em `Sources/`: `DontSleepApp.swift` tem o app; `SettingsView.swift`, a janela de configurações; `Settings.swift`, as opções salvas; `LidControl.swift`, a opção da tampa; e `Language.swift`, os textos em cada idioma.
 
 O ícone é desenhado por código em `tools/make-icon.swift`. Depois de mudar o desenho, gere os arquivos com `./tools/make-icon.sh` e rode `./install.sh`.
 

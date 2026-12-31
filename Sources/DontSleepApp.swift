@@ -8,6 +8,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     private var assertion = IOPMAssertionID(0)
     private var signalSources: [DispatchSourceSignal] = []
     private var settingsWindow: NSWindow?
+    let status = Status()
     private(set) var lid: LidControl!
     private var awake = false
     private var online = true
@@ -136,7 +137,10 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         let text = Language.current.text
         settingsWindow?.title = "Dont Sleep: \(text.settings)"
         settingsWindow?.contentViewController = NSHostingController(
-            rootView: SettingsView(text: text, hasLid: LidControl.hasLid) { [weak self] in self?.settingsChanged() })
+            rootView: SettingsView(
+                status: status, text: text, hasLid: LidControl.hasLid,
+                setAwake: { [weak self] in self?.setAwake($0) },
+                changed: { [weak self] in self?.settingsChanged() }))
     }
 
     func settingsChanged() {
@@ -151,7 +155,7 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
     @objc private func quitApp() { NSApp.terminate(nil) }
     private func toggle() { setAwake(!awake) }
 
-    private func setAwake(_ wanted: Bool) {
+    func setAwake(_ wanted: Bool) {
         awake = wanted
         online = true
         offlineSince = nil
@@ -174,17 +178,19 @@ final class DontSleepApp: NSObject, NSApplicationDelegate {
         }
         lid.hold(assertion != 0 && Settings.awakeWithLidClosed)
         let text = Language.current.text
+        let mode: Mode
         let label: String
         let symbol: String
         if assertion != 0 {
-            (label, symbol) = (text.awake, "cup.and.saucer.fill")
+            (mode, label, symbol) = (.awake, text.awake, "cup.and.saucer.fill")
         } else if awake && !online {
-            (label, symbol) = (text.offline, "wifi.slash")
+            (mode, label, symbol) = (.offline, text.offline, "wifi.slash")
         } else if awake {
-            (label, symbol) = (text.failed, "exclamationmark.triangle")
+            (mode, label, symbol) = (.failed, text.failed, "exclamationmark.triangle")
         } else {
-            (label, symbol) = (text.normal, "moon.zzz")
+            (mode, label, symbol) = (.normal, text.normal, "moon.zzz")
         }
+        if status.mode != mode { status.mode = mode }
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
         item.button?.imagePosition = .imageLeading
         item.button?.title = " " + label

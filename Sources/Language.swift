@@ -28,18 +28,23 @@ enum Language: String, CaseIterable {
 struct Strings {
     let normal, awake, offline, failed: String
     let normalOption, awakeOption, awakeOnlineOption: String
-    let settings, settingsNote: String
-    let offlineTitle, minutes: String
+    let settings, optionsTitle: String
+    let normalDetail, awakeDetail, offlineDetail, failedDetail: String
+    let offlineTitle, minute, minutes: String
     let internetTitle, internetDetail, lidTitle, lidDetail, lidWarning: String
     let language, systemLanguage, quit, hint: String
 
     static let portuguese = Strings(
         normal: "Padrão", awake: "Nunca dorme", offline: "Sem internet", failed: "Erro",
         normalOption: "Padrão (dorme normalmente)", awakeOption: "Nunca dormir", awakeOnlineOption: "Nunca dormir (enquanto houver internet)",
-        settings: "Configurações", settingsNote: "Estas opções só valem no modo “Nunca dorme”.",
-        offlineTitle: "Tempo sem conexão antes de dormir", minutes: "min",
+        settings: "Configurações", optionsTitle: "Enquanto “Nunca dormir” estiver ligado",
+        normalDetail: "Desligado. O Mac dorme normalmente.",
+        awakeDetail: "Ligado. O Mac fica acordado; só a tela apaga.",
+        offlineDetail: "Sem internet. O Mac pode dormir até a conexão voltar.",
+        failedDetail: "O macOS não aceitou o bloqueio de repouso.",
+        offlineTitle: "Dormir depois de quanto tempo sem internet?", minute: "minuto", minutes: "minutos",
         internetTitle: "Dormir quando ficar sem internet",
-        internetDetail: "Quando a conexão cai, o Mac volta a dormir normalmente. Desligue para ignorar a internet.",
+        internetDetail: "Desligue para ficar acordado mesmo sem conexão.",
         lidTitle: "Ficar acordado com a tampa fechada",
         lidDetail: "O Mac continua ligado mesmo com a tampa fechada.",
         lidWarning: "Não guarde o Mac na mochila com esta opção em uso: ele pode esquentar e gastar a bateria.",
@@ -49,10 +54,14 @@ struct Strings {
     static let english = Strings(
         normal: "Default", awake: "Never sleeps", offline: "No internet", failed: "Error",
         normalOption: "Default (sleeps normally)", awakeOption: "Never sleep", awakeOnlineOption: "Never sleep (while online)",
-        settings: "Settings", settingsNote: "These options only apply in “Never sleeps” mode.",
-        offlineTitle: "Time offline before sleeping", minutes: "min",
+        settings: "Settings", optionsTitle: "While “Never sleep” is on",
+        normalDetail: "Off. The Mac sleeps as usual.",
+        awakeDetail: "On. The Mac stays awake; only the display turns off.",
+        offlineDetail: "No internet. The Mac can sleep until the connection returns.",
+        failedDetail: "macOS did not accept the request to block sleep.",
+        offlineTitle: "Sleep after how long without internet?", minute: "minute", minutes: "minutes",
         internetTitle: "Sleep when there is no internet",
-        internetDetail: "When the connection drops, the Mac sleeps as usual again. Turn this off to ignore the connection.",
+        internetDetail: "Turn this off to stay awake even while offline.",
         lidTitle: "Stay awake with the lid closed",
         lidDetail: "The Mac keeps running even when the lid is closed.",
         lidWarning: "Do not put the Mac in a bag while this is in use: it can overheat and drain the battery.",
