@@ -30,7 +30,7 @@ Right-click the icon and open **Settings…**. The main switch, **Never sleep**,
 |---|---|---|
 | **Sleep when there is no internet** | On | When the connection drops, the Mac sleeps as usual. Turn it off to stay awake even while offline |
 | **Sleep after how long without internet?** | 5 min | How long to wait before allowing sleep, from 1 to 120 minutes |
-| **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. Experimental. Only shown on Macs with a lid |
+| **Stay awake with the lid closed** | Off | Keeps the Mac running with the lid closed. For MacBooks only |
 | **Play a sound when the lid closes** | On | Plays a warning when the lid closes. Only shown while the lid option is on |
 | **Which sound?** | Clown | 10 sounds to choose from, or an audio file of your own. The play button lets you hear it |
 | **At what volume?** | 50% | How loud the sound plays, from 5% to 100% |
